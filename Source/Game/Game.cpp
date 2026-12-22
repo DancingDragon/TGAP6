@@ -302,7 +302,7 @@ void Game::LoadTestScene()
 		EntityHandle entity = myScene->CreateEntity();// *entity->AddEntity("TGA Bro");
 		locTGAbro = entity;
 		Geometry& geometry = *entity->AddComponent<Geometry>().Get();
-
+		geometry.transform.myPosition.y -= 30.f;
 		//myPlayerCamera.SetEntityPointer(locTGAbro.Get());
 
 		Transform& transform = *entity->GetTransform();
