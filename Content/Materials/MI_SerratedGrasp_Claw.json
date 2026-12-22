@@ -1,0 +1,7 @@
+{
+	"Name": "MI_SerratedGrasp_01",  //
+	"Domain": 0,
+	"Shading": 0,
+	"BlendMode": 2,
+	"MaterialShader": "M_SerratedGrasp_Claw.hlsli"   //hlsl file
+}

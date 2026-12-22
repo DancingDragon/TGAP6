@@ -1,0 +1,136 @@
+{
+  "Player": {
+    "Name": "PlayerBlockout",
+    "Start state": "IdleState",
+    "Variables": [
+      {
+        "Name": "IsIdle",
+        "Type": "Bool"
+      },
+      {
+        "Name": "IsRunning",
+        "Type": "Bool"
+      },
+      {
+        "Name": "DoAoeAttacking",
+        "Type": "Trigger"
+      },
+      {
+        "Name": "DoBasicMeleeAttack_A",
+        "Type": "Trigger"
+      },
+      {
+        "Name": "DoBasicMeleeAttack_B",
+        "Type": "Trigger"
+      },
+      {
+        "Name": "DoRangedAttack",
+        "Type": "Trigger"
+      },
+      {
+        "Name": "DoDodge",
+        "Type": "Trigger"
+      },
+      {
+        "Name": "DoDeath",
+        "Type": "Trigger"
+      },
+      {
+        "Name": "DoHurt",
+        "Type": "Trigger"
+      },
+      {
+        "Name": "DoRiptide",
+        "Type": "Trigger"
+      },
+      {
+        "Name": "DoHideSkewer",
+        "Type": "Trigger"
+      },
+      {
+        "Name": "DoSerratedGrasp",
+        "Type": "Trigger"
+      },
+      {
+        "Name": "DoWallSlide",
+        "Type": "Trigger"
+      }
+    ]
+  },
+  "MediumEnemy": {
+    "Name": "EnemyMedium",
+    "Start state": "IdleState",
+    "OffsetRangeMin": -20,
+    "OffsetRangeMax": 20,
+    "Variables": [
+      {
+        "Name": "IsIdle",
+        "Type": "Bool"
+      },
+      {
+        "Name": "IsRunning",
+        "Type": "Bool"
+      },
+      {
+        "Name": "DoBasicMeleeAttack_A",
+        "Type": "Trigger"
+      },
+      {
+        "Name": "DoDeath",
+        "Type": "Trigger"
+      },
+      {
+        "Name": "DoEvade",
+        "Type": "Trigger"
+      }
+    ]
+  },
+  "SmallEnemy": {
+    "Name": "EnemySmall",
+    "Start state": "IdleState",
+    "OffsetRangeMin": -20,
+    "OffsetRangeMax": 20,
+    "Variables": [
+      {
+        "Name": "IsIdle",
+        "Type": "Bool"
+      },
+      {
+        "Name": "IsRunning",
+        "Type": "Bool"
+      },
+      {
+        "Name": "DoBasicMeleeAttack_A",
+        "Type": "Trigger"
+      },
+      {
+        "Name": "DoDeath",
+        "Type": "Trigger"
+      }
+    ]
+  },
+  "CasterEnemy": {
+    "Name": "EnemyCaster",
+    "Start state": "IdleState",
+    "OffsetRangeMin": -20,
+    "OffsetRangeMax": 20,
+    "Variables": [
+      {
+        "Name": "IsIdle",
+        "Type": "Bool"
+      },
+      {
+        "Name": "IsRunning",
+        "Type": "Bool"
+      },
+      {
+        "Name": "DoRangedAttack",
+        "Type": "Trigger"
+      },
+      {
+        "Name": "DoDeath",
+        "Type": "Trigger"
+      }
+    ]
+  }
+}

@@ -1,0 +1,7 @@
+{
+	"Name": "M_projectile_Cone",
+	"Domain": 0,
+	"Shading": 0,
+	"BlendMode": 0,
+	"MaterialShader": "M_projectile_Cone.hlsli"
+}

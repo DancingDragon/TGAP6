@@ -1,0 +1,24 @@
+[
+  {
+    "Name": "Ol' Zealous",
+    "Rarity": "Common",
+    "Strength": 10,
+    "Dexterity": 10,
+    "Willpower": 10,
+    "Base Damage": 5,
+    "Base Attack Speed": 5,
+    "Crit Damage": 0.2,
+    "Bonus Move Speed": 0
+  },
+  {
+    "Name": "Better Harpoon",
+    "Rarity": "Common",
+    "Strength": 10,
+    "Dexterity": 10,
+    "Willpower": 10,
+    "Base Damage": 5,
+    "Base Attack Speed": 5,
+    "Crit Damage": 0.225,
+    "Bonus Move Speed": 1
+  }
+]

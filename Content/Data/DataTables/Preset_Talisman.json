@@ -1,0 +1,13 @@
+[
+  {
+    "Name": "Basic Talisman",
+    "Rarity": "Common",
+    "Strength": 10,
+    "Dexterity": 10,
+    "Willpower": 10,
+    "Armor": 0.025,
+    "Dodge": 0.075,
+    "Move Speed Bonus": 1,
+    "Cooldown Reduction": 0.005
+  }
+]

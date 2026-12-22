@@ -1,0 +1,7 @@
+{
+	"Name": "M_PanerWithFade",
+	"Domain": 0,
+	"Shading": 0,
+	"BlendMode": 3,
+	"MaterialShader": "M_PanerWithFade.hlsli"
+}

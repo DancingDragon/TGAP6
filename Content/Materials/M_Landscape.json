@@ -1,0 +1,7 @@
+{
+	"Name" : "M_Landscape",
+	"Domain": 0,
+	"Shading": 1,
+	"BlendMode": 0,
+	"MaterialShader": "M_Landscape.hlsli"
+}

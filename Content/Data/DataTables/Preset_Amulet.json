@@ -1,0 +1,13 @@
+[
+  {
+    "Name": "Basic Amulet",
+    "Rarity": "Common",
+    "Strength": 10,
+    "Dexterity": 10,
+    "Willpower": 10,
+    "Bonus Damage": 5,
+    "Crit Chance": 0.001,
+    "Crit Damage": 0.1,
+    "Cooldown Reduction": 0.005
+  }
+]

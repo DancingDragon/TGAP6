@@ -1,0 +1,10 @@
+{
+  "Version": 1,
+  "Mesh": "Data/Meshes/SM_Dragon.fbx",
+  "Material": "SolidColor",
+  "Lifetime": 0.6,
+  "DestroyOnFinish": true,
+  "Position": [ 0, 100, 0 ],
+  "Rotation": [ 0, 90, 0 ],
+  "Scale": [ 1, 1, 1 ]
+}

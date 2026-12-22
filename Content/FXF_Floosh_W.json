@@ -1,0 +1,10 @@
+{
+  "Version": 1,
+  "Mesh": "Environment/Common/BasicShapes/SM_Cube.fbx",
+  "Material": "MI_SerratedGrasp_01",
+  "Lifetime": 0.35,
+  "DestroyOnFinish": true,
+  "Position": [ 0, 0, 0 ],
+  "Rotation": [ 0, 0, 0 ],
+  "Scale": [ 1, 1, 1 ]
+}

@@ -1,0 +1,493 @@
+{
+	"Actors": [
+		{
+			"Name": "SM_Chest_Base",
+			"Archetype": "StaticMeshActor",
+			"Transform": [
+				1.2167964857923153e-08,
+				1,
+				0,
+				0,
+				-1,
+				1.2167964857923153e-08,
+				0,
+				0,
+				0,
+				-0,
+				1,
+				0,
+				400,
+				0,
+				0,
+				1
+			],
+			"Tags": [],
+			"Components": [
+				{
+					"Name": "StaticMeshComponent0",
+					"TypeID": 1,
+					"Parent": "",
+					"Tags": [],
+					"Transform": [
+						1,
+						0,
+						0,
+						0,
+						0,
+						1,
+						0,
+						0,
+						0,
+						0,
+						1,
+						0,
+						0,
+						0,
+						0,
+						1
+					],
+					"TransformBreakdown":
+					{
+						"RelativeTransformNoScale": [
+							1,
+							0,
+							0,
+							0,
+							0,
+							1,
+							0,
+							0,
+							0,
+							0,
+							1,
+							0,
+							0,
+							0,
+							0,
+							1
+						],
+						"WorldTransform": [
+							1.2167964857923153e-08,
+							1,
+							0,
+							0,
+							-1,
+							1.2167964857923153e-08,
+							0,
+							0,
+							0,
+							-0,
+							1,
+							0,
+							400,
+							0,
+							0,
+							1
+						],
+						"WorldTransformNoScale": [
+							1.2167964857923153e-08,
+							1,
+							0,
+							0,
+							-1,
+							1.2167964857923153e-08,
+							0,
+							0,
+							0,
+							-0,
+							1,
+							0,
+							400,
+							0,
+							0,
+							1
+						],
+						"RelativeScale": [
+							1,
+							1,
+							1
+						],
+						"WorldScale": [
+							1,
+							1,
+							1
+						],
+						"RelativeRotationPYR": [
+							0,
+							0,
+							-0
+						],
+						"WorldRotationPYR": [
+							0,
+							89.999999302826964,
+							0
+						]
+					},
+					"Mesh": "SM_Chest_Base",
+					"ContentPath": "/TGAUnrealPlugin/SM_Chest_Base.SM_Chest_Base",
+					"Materials": [
+						{
+							"Name": "MI_Chest",
+							"Parent": "M_TexturedBase",
+							"Parameters": [
+								{
+									"Name": "Normal",
+									"Type": 3,
+									"Value":
+									{
+										"Name": "T_Chest_N",
+										"Path": "/TGAUnrealPlugin/Textures/T_Chest_N.T_Chest_N"
+									}
+								},
+								{
+									"Name": "Surface",
+									"Type": 3,
+									"Value":
+									{
+										"Name": "T_Chest_M",
+										"Path": "/TGAUnrealPlugin/Textures/T_Chest_M.T_Chest_M"
+									}
+								},
+								{
+									"Name": "Base Color",
+									"Type": 3,
+									"Value":
+									{
+										"Name": "T_Chest_C",
+										"Path": "/TGAUnrealPlugin/Textures/T_Chest_C.T_Chest_C"
+									}
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"Name": "SM_Chest_Lid",
+			"Archetype": "StaticMeshActor",
+			"Transform": [
+				1.2167964857923153e-08,
+				1,
+				0,
+				0,
+				-1,
+				1.2167964857923153e-08,
+				0,
+				0,
+				0,
+				-0,
+				1,
+				0,
+				400,
+				0,
+				0,
+				1
+			],
+			"Tags": [],
+			"Components": [
+				{
+					"Name": "StaticMeshComponent0",
+					"TypeID": 1,
+					"Parent": "",
+					"Tags": [],
+					"Transform": [
+						1,
+						0,
+						0,
+						0,
+						0,
+						1,
+						0,
+						0,
+						0,
+						0,
+						1,
+						0,
+						0,
+						0,
+						0,
+						1
+					],
+					"TransformBreakdown":
+					{
+						"RelativeTransformNoScale": [
+							1,
+							0,
+							0,
+							0,
+							0,
+							1,
+							0,
+							0,
+							0,
+							0,
+							1,
+							0,
+							0,
+							0,
+							0,
+							1
+						],
+						"WorldTransform": [
+							1.2167964857923153e-08,
+							1,
+							0,
+							0,
+							-1,
+							1.2167964857923153e-08,
+							0,
+							0,
+							0,
+							-0,
+							1,
+							0,
+							400,
+							0,
+							0,
+							1
+						],
+						"WorldTransformNoScale": [
+							1.2167964857923153e-08,
+							1,
+							0,
+							0,
+							-1,
+							1.2167964857923153e-08,
+							0,
+							0,
+							0,
+							-0,
+							1,
+							0,
+							400,
+							0,
+							0,
+							1
+						],
+						"RelativeScale": [
+							1,
+							1,
+							1
+						],
+						"WorldScale": [
+							1,
+							1,
+							1
+						],
+						"RelativeRotationPYR": [
+							0,
+							0,
+							-0
+						],
+						"WorldRotationPYR": [
+							0,
+							89.999999302826964,
+							0
+						]
+					},
+					"Mesh": "SM_Chest_Lid",
+					"ContentPath": "/TGAUnrealPlugin/SM_Chest_Lid.SM_Chest_Lid",
+					"Materials": [
+						{
+							"Name": "MI_Chest",
+							"Parent": "M_TexturedBase",
+							"Parameters": [
+								{
+									"Name": "Normal",
+									"Type": 3,
+									"Value":
+									{
+										"Name": "T_Chest_N",
+										"Path": "/TGAUnrealPlugin/Textures/T_Chest_N.T_Chest_N"
+									}
+								},
+								{
+									"Name": "Surface",
+									"Type": 3,
+									"Value":
+									{
+										"Name": "T_Chest_M",
+										"Path": "/TGAUnrealPlugin/Textures/T_Chest_M.T_Chest_M"
+									}
+								},
+								{
+									"Name": "Base Color",
+									"Type": 3,
+									"Value":
+									{
+										"Name": "T_Chest_C",
+										"Path": "/TGAUnrealPlugin/Textures/T_Chest_C.T_Chest_C"
+									}
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"Name": "SM_Color_Checker",
+			"Archetype": "StaticMeshActor",
+			"Transform": [
+				1,
+				0,
+				0,
+				0,
+				0,
+				1,
+				0,
+				0,
+				0,
+				0,
+				1,
+				0,
+				-400,
+				0,
+				40,
+				1
+			],
+			"Tags": [],
+			"Components": [
+				{
+					"Name": "StaticMeshComponent0",
+					"TypeID": 1,
+					"Parent": "",
+					"Tags": [],
+					"Transform": [
+						1,
+						0,
+						0,
+						0,
+						0,
+						1,
+						0,
+						0,
+						0,
+						0,
+						1,
+						0,
+						0,
+						0,
+						0,
+						1
+					],
+					"TransformBreakdown":
+					{
+						"RelativeTransformNoScale": [
+							1,
+							0,
+							0,
+							0,
+							0,
+							1,
+							0,
+							0,
+							0,
+							0,
+							1,
+							0,
+							0,
+							0,
+							0,
+							1
+						],
+						"WorldTransform": [
+							1,
+							0,
+							0,
+							0,
+							0,
+							1,
+							0,
+							0,
+							0,
+							0,
+							1,
+							0,
+							-400,
+							0,
+							40,
+							1
+						],
+						"WorldTransformNoScale": [
+							1,
+							0,
+							0,
+							0,
+							0,
+							1,
+							0,
+							0,
+							0,
+							0,
+							1,
+							0,
+							-400,
+							0,
+							40,
+							1
+						],
+						"RelativeScale": [
+							1,
+							1,
+							1
+						],
+						"WorldScale": [
+							1,
+							1,
+							1
+						],
+						"RelativeRotationPYR": [
+							0,
+							0,
+							-0
+						],
+						"WorldRotationPYR": [
+							0,
+							0,
+							-0
+						]
+					},
+					"Mesh": "SM_Color_Checker",
+					"ContentPath": "/TGAUnrealPlugin/SM_Color_Checker.SM_Color_Checker",
+					"Materials": [
+						{
+							"Name": "MI_Color_Checker",
+							"Parent": "M_TexturedBase",
+							"Parameters": [
+								{
+									"Name": "Normal",
+									"Type": 3,
+									"Value":
+									{
+										"Name": "T_Color_Checker_N",
+										"Path": "/TGAUnrealPlugin/Textures/T_Color_Checker_N.T_Color_Checker_N"
+									}
+								},
+								{
+									"Name": "Surface",
+									"Type": 3,
+									"Value":
+									{
+										"Name": "T_Color_Checker_M",
+										"Path": "/TGAUnrealPlugin/Textures/T_Color_Checker_M.T_Color_Checker_M"
+									}
+								},
+								{
+									"Name": "Base Color",
+									"Type": 3,
+									"Value":
+									{
+										"Name": "T_Color_Checker_C",
+										"Path": "/TGAUnrealPlugin/Textures/T_Color_Checker_C.T_Color_Checker_C"
+									}
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	]
+}

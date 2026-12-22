@@ -1,0 +1,70 @@
+Mr.Preppy – Installation & Usage
+
+Installation:
+
+Open Blender.
+Go to Edit → Preferences → Add-ons.
+Choose Install from Disk.
+Select the Mr_Preppy.py file.
+Enable the add-on by checking Mr.Preppy.
+Close Preferences.
+Once installed and enabled, Mr.Preppy will remain available the next time you start Blender.
+
+
+Opening the Tool:
+In the 3D Viewport:
+Press N
+Select the Mr.Preppy tab
+
+
+Functions:
+Apply Scale & Rotation
+Applies the selected object's scale and rotation.
+
+Center Origin
+Moves the object's origin/pivot to the center of the object.
+
+BottomCenter Origin
+Moves the origin/pivot to the bottom center of the object. Useful for props that need to be placed on floors or other surfaces.
+
+Center Object
+Moves the selected object to world position 0,0,0.
+
+Create Game Camera
+Creates a gameplay camera using the project's current camera preset.
+
+View Game Camera
+Switches the 3D Viewport to the gameplay camera.
+
+Export with Mr.Preppy
+Exports the selected object as an FBX file. The SM_ prefix is automatically added to the exported filename.
+By default, the export dialog opens in the same folder as the current Blender project (.blend) file. You can then choose another folder before exporting if needed.
+
+Example:
+Project file:
+C:/Project/Props/Crate.blend
+Default export location:
+C:/Project/Props/SM_Crate.fbx
+
+Current FBX Export Settings
+Mr.Preppy currently exports selected objects using the following FBX settings:
+- Forward Axis: +Z
+- Up Axis: +Y
+- Global Scale: 1.0
+- Apply Unit Scale: Enabled
+- Space Transform: Enabled
+- Bake Space Transform: Enabled
+- Selected Objects Only: Enabled
+These settings are currently being evaluated together with the game engine pipeline and may be updated once the final export standard has been established.
+
+Before exporting, Mr.Preppy checks that the object has the correct scale, rotation, and position. If something is incorrect, the export will be blocked and Blender will display a message explaining what needs to be fixed.
+
+Recommended Workflow for a standard prop:
+Select object
+→ Apply Scale & Rotation
+→ Choose the desired Origin
+→ Center Object
+→ Export with Mr.Preppy
+If no object is selected, or if the object is not properly prepared for export, Mr.Preppy will display a helpful message instead of continuing with the operation.
+
+
