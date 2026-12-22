@@ -1,0 +1,642 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="Audio">
+      <UniqueIdentifier>{9718D90C-032D-01BE-CCAE-A41D3882FDEE}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Config">
+      <UniqueIdentifier>{5B583FAC-47FA-6982-30B5-7DD61CF6F0D2}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="DebugConsole">
+      <UniqueIdentifier>{5FF1B4FE-4B54-44A3-F4D9-7C59E01B1026}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Events">
+      <UniqueIdentifier>{3A8963B1-262B-8E87-0FE6-A1DBFB2615D8}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Inventory">
+      <UniqueIdentifier>{D34FDB1C-3FBA-8F93-88F8-4039F4A16DE8}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Misc">
+      <UniqueIdentifier>{9116897C-7D4D-8A0D-263A-70101250060F}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Navmesh">
+      <UniqueIdentifier>{D752D762-4332-56FE-4C4A-E1D4B8A8BC5F}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Physics">
+      <UniqueIdentifier>{888B590D-F46A-D8A8-FD82-637F69E13E0A}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Renderer">
+      <UniqueIdentifier>{7CCE658F-689B-C09A-91B4-AE427DE0F528}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Renderer\Materials">
+      <UniqueIdentifier>{4D1CFE25-3900-BF7B-A260-B9CE8E63A9FD}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Renderer\Particles">
+      <UniqueIdentifier>{525ED60B-3E42-9761-A7A2-91B493A581E3}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Renderer\RHI">
+      <UniqueIdentifier>{AED87B52-9A3B-0BF7-43C1-43AD2F03D779}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Renderer\RHI\Objects">
+      <UniqueIdentifier>{674508D7-53D4-91A0-FCF2-A59BE860A246}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Renderer\Shaders">
+      <UniqueIdentifier>{55AF7E02-41A8-9D54-6ADA-82D956327D60}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Renderer\Shaders\Lighting">
+      <UniqueIdentifier>{7A52DB51-E614-0FDC-2FC5-9D689BC6E7B9}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Renderer\Shaders\Materials">
+      <UniqueIdentifier>{66A04481-52B0-F051-BB69-5570A798DFEA}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Renderer\Shaders\Particles">
+      <UniqueIdentifier>{6BE21C67-57F2-C837-C0AB-2D56ACDAB7D0}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Renderer\Shaders\PostProcessing">
+      <UniqueIdentifier>{A71D0569-1301-14A9-1C04-42E58866DAF9}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Renderer\Shaders\ShaderUtils">
+      <UniqueIdentifier>{0CCA5ABB-F884-4A67-A13C-C3B18DD694F7}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Renderer\Shaders\UI">
+      <UniqueIdentifier>{62BEE339-CE1F-C147-578D-07FAC3EDF706}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Renderer\UI">
+      <UniqueIdentifier>{29E07F02-9595-F8F7-1E8A-F2CE8A3EEFFB}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ResourceSystem">
+      <UniqueIdentifier>{5276D566-3E44-C96C-27D8-39931345A5D1}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Scene">
+      <UniqueIdentifier>{B3F7140E-1F0C-3DBF-E88D-E01E546139F0}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Scene\Animation">
+      <UniqueIdentifier>{622C9DD7-CEB7-0A9C-D7C8-8D9043D3669C}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Scene\EngineComponents">
+      <UniqueIdentifier>{FEE61FA2-EAE0-48F4-D34D-DF04BFE6AE60}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="Audio\AudioManager.h">
+      <Filter>Audio</Filter>
+    </ClInclude>
+    <ClInclude Include="Config\Config.h">
+      <Filter>Config</Filter>
+    </ClInclude>
+    <ClInclude Include="DebugConsole\DebugConsole.h">
+      <Filter>DebugConsole</Filter>
+    </ClInclude>
+    <ClInclude Include="Engine.h" />
+    <ClInclude Include="Engine.pch.h" />
+    <ClInclude Include="Events\Event.h">
+      <Filter>Events</Filter>
+    </ClInclude>
+    <ClInclude Include="Events\EventBus.hpp">
+      <Filter>Events</Filter>
+    </ClInclude>
+    <ClInclude Include="Events\EventManager.h">
+      <Filter>Events</Filter>
+    </ClInclude>
+    <ClInclude Include="Inventory\InventorySlot.h">
+      <Filter>Inventory</Filter>
+    </ClInclude>
+    <ClInclude Include="Inventory\Invetory.h">
+      <Filter>Inventory</Filter>
+    </ClInclude>
+    <ClInclude Include="Inventory\Item.h">
+      <Filter>Inventory</Filter>
+    </ClInclude>
+    <ClInclude Include="Misc\JsonHelpers.h">
+      <Filter>Misc</Filter>
+    </ClInclude>
+    <ClInclude Include="Misc\MeshEffect.h">
+      <Filter>Misc</Filter>
+    </ClInclude>
+    <ClInclude Include="Navmesh\NavMesh.h">
+      <Filter>Navmesh</Filter>
+    </ClInclude>
+    <ClInclude Include="Navmesh\NavMeshStructs.h">
+      <Filter>Navmesh</Filter>
+    </ClInclude>
+    <ClInclude Include="Navmesh\NavMesh_AStar.hpp">
+      <Filter>Navmesh</Filter>
+    </ClInclude>
+    <ClInclude Include="Physics\Box3DTranslations.h">
+      <Filter>Physics</Filter>
+    </ClInclude>
+    <ClInclude Include="Physics\HeightMap.h">
+      <Filter>Physics</Filter>
+    </ClInclude>
+    <ClInclude Include="Physics\PhysicsCommon.h">
+      <Filter>Physics</Filter>
+    </ClInclude>
+    <ClInclude Include="Physics\PhysicsMesh.h">
+      <Filter>Physics</Filter>
+    </ClInclude>
+    <ClInclude Include="Physics\PhysicsWorld.h">
+      <Filter>Physics</Filter>
+    </ClInclude>
+    <ClInclude Include="Renderer\Materials\Material.h">
+      <Filter>Renderer\Materials</Filter>
+    </ClInclude>
+    <ClInclude Include="Renderer\Materials\MaterialHelpers.h">
+      <Filter>Renderer\Materials</Filter>
+    </ClInclude>
+    <ClInclude Include="Renderer\Materials\MaterialInterface.h">
+      <Filter>Renderer\Materials</Filter>
+    </ClInclude>
+    <ClInclude Include="Renderer\Particles\ParticleEmitter.h">
+      <Filter>Renderer\Particles</Filter>
+    </ClInclude>
+    <ClInclude Include="Renderer\Particles\ParticleSystem.h">
+      <Filter>Renderer\Particles</Filter>
+    </ClInclude>
+    <ClInclude Include="Renderer\RHI\DX11IncludeHandler.h">
+      <Filter>Renderer\RHI</Filter>
+    </ClInclude>
+    <ClInclude Include="Renderer\RHI\GBuffer.h">
+      <Filter>Renderer\RHI</Filter>
+    </ClInclude>
+    <ClInclude Include="Renderer\RHI\GraphicsCommandList.h">
+      <Filter>Renderer\RHI</Filter>
+    </ClInclude>
+    <ClInclude Include="Renderer\RHI\Objects\Buffer.h">
+      <Filter>Renderer\RHI\Objects</Filter>
+    </ClInclude>
+    <ClInclude Include="Renderer\RHI\Objects\Camera.h">
+      <Filter>Renderer\RHI\Objects</Filter>
+    </ClInclude>
+    <ClInclude Include="Renderer\RHI\Objects\ConstantBuffers.h">
+      <Filter>Renderer\RHI\Objects</Filter>
+    </ClInclude>
+    <ClInclude Include="Renderer\RHI\Objects\Decal.h">
+      <Filter>Renderer\RHI\Objects</Filter>
+    </ClInclude>
+    <ClInclude Include="Renderer\RHI\Objects\Mesh.h">
+      <Filter>Renderer\RHI\Objects</Filter>
+    </ClInclude>
+    <ClInclude Include="Renderer\RHI\Objects\Sampler.h">
+      <Filter>Renderer\RHI\Objects</Filter>
+    </ClInclude>
+    <ClInclude Include="Renderer\RHI\Objects\Shader.h">
+      <Filter>Renderer\RHI\Objects</Filter>
+    </ClInclude>
+    <ClInclude Include="Renderer\RHI\Objects\Texture.h">
+      <Filter>Renderer\RHI\Objects</Filter>
+    </ClInclude>
+    <ClInclude Include="Renderer\RHI\Objects\Vertex.h">
+      <Filter>Renderer\RHI\Objects</Filter>
+    </ClInclude>
+    <ClInclude Include="Renderer\RHI\PipelineStateObject.h">
+      <Filter>Renderer\RHI</Filter>
+    </ClInclude>
+    <ClInclude Include="Renderer\RHI\RHI.h">
+      <Filter>Renderer\RHI</Filter>
+    </ClInclude>
+    <ClInclude Include="Renderer\RHI\RHIStructs.h">
+      <Filter>Renderer\RHI</Filter>
+    </ClInclude>
+    <ClInclude Include="Renderer\RHI\ShaderReflectionInfo.h">
+      <Filter>Renderer\RHI</Filter>
+    </ClInclude>
+    <ClInclude Include="Renderer\Renderer.h">
+      <Filter>Renderer</Filter>
+    </ClInclude>
+    <ClInclude Include="Renderer\UI\Font.h">
+      <Filter>Renderer\UI</Filter>
+    </ClInclude>
+    <ClInclude Include="Renderer\UI\TextWidget.h">
+      <Filter>Renderer\UI</Filter>
+    </ClInclude>
+    <ClInclude Include="Renderer\UI\UILoader.h">
+      <Filter>Renderer\UI</Filter>
+    </ClInclude>
+    <ClInclude Include="ResourceSystem\AssetExporter.h">
+      <Filter>ResourceSystem</Filter>
+    </ClInclude>
+    <ClInclude Include="ResourceSystem\AssetLibrary.h">
+      <Filter>ResourceSystem</Filter>
+    </ClInclude>
+    <ClInclude Include="ResourceSystem\AssetLibrary.inl">
+      <Filter>ResourceSystem</Filter>
+    </ClInclude>
+    <ClInclude Include="ResourceSystem\Blackboard.hpp">
+      <Filter>ResourceSystem</Filter>
+    </ClInclude>
+    <ClInclude Include="ResourceSystem\LevelImporter.h">
+      <Filter>ResourceSystem</Filter>
+    </ClInclude>
+    <ClInclude Include="ResourceSystem\ModelLoader.h">
+      <Filter>ResourceSystem</Filter>
+    </ClInclude>
+    <ClInclude Include="Scene\Animation\Animation.h">
+      <Filter>Scene\Animation</Filter>
+    </ClInclude>
+    <ClInclude Include="Scene\Animation\AnimationEvent.h">
+      <Filter>Scene\Animation</Filter>
+    </ClInclude>
+    <ClInclude Include="Scene\Animation\AnimationEventManager.h">
+      <Filter>Scene\Animation</Filter>
+    </ClInclude>
+    <ClInclude Include="Scene\Animation\AnimationManager.h">
+      <Filter>Scene\Animation</Filter>
+    </ClInclude>
+    <ClInclude Include="Scene\Animation\AnimationTree.h">
+      <Filter>Scene\Animation</Filter>
+    </ClInclude>
+    <ClInclude Include="Scene\Animation\AnimationTreeState.h">
+      <Filter>Scene\Animation</Filter>
+    </ClInclude>
+    <ClInclude Include="Scene\Component.h">
+      <Filter>Scene</Filter>
+    </ClInclude>
+    <ClInclude Include="Scene\ComponentPool.h">
+      <Filter>Scene</Filter>
+    </ClInclude>
+    <ClInclude Include="Scene\CustomComponentRegistry.h">
+      <Filter>Scene</Filter>
+    </ClInclude>
+    <ClInclude Include="Scene\EngineComponents\AnimationController.h">
+      <Filter>Scene\EngineComponents</Filter>
+    </ClInclude>
+    <ClInclude Include="Scene\EngineComponents\Animator.h">
+      <Filter>Scene\EngineComponents</Filter>
+    </ClInclude>
+    <ClInclude Include="Scene\EngineComponents\Geometry.h">
+      <Filter>Scene\EngineComponents</Filter>
+    </ClInclude>
+    <ClInclude Include="Scene\EngineComponents\Light.h">
+      <Filter>Scene\EngineComponents</Filter>
+    </ClInclude>
+    <ClInclude Include="Scene\EngineComponents\MiscComponents.h">
+      <Filter>Scene\EngineComponents</Filter>
+    </ClInclude>
+    <ClInclude Include="Scene\EngineComponents\Rigidbody.h">
+      <Filter>Scene\EngineComponents</Filter>
+    </ClInclude>
+    <ClInclude Include="Scene\EngineComponents\SpringArmCameraController.h">
+      <Filter>Scene\EngineComponents</Filter>
+    </ClInclude>
+    <ClInclude Include="Scene\Entity.h">
+      <Filter>Scene</Filter>
+    </ClInclude>
+    <ClInclude Include="Scene\EntityPool.h">
+      <Filter>Scene</Filter>
+    </ClInclude>
+    <ClInclude Include="Scene\GridCell.h">
+      <Filter>Scene</Filter>
+    </ClInclude>
+    <ClInclude Include="Scene\Scene.h">
+      <Filter>Scene</Filter>
+    </ClInclude>
+    <ClInclude Include="MarioController.h">
+      <Filter>Scene\EngineComponents</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="Audio\AudioManager.cpp">
+      <Filter>Audio</Filter>
+    </ClCompile>
+    <ClCompile Include="Config\Config.cpp">
+      <Filter>Config</Filter>
+    </ClCompile>
+    <ClCompile Include="DebugConsole\DebugConsole.cpp">
+      <Filter>DebugConsole</Filter>
+    </ClCompile>
+    <ClCompile Include="Engine.cpp" />
+    <ClCompile Include="Engine.pch.cpp" />
+    <ClCompile Include="Inventory\InventorySlot.cpp">
+      <Filter>Inventory</Filter>
+    </ClCompile>
+    <ClCompile Include="Inventory\Invetory.cpp">
+      <Filter>Inventory</Filter>
+    </ClCompile>
+    <ClCompile Include="Inventory\Item.cpp">
+      <Filter>Inventory</Filter>
+    </ClCompile>
+    <ClCompile Include="Misc\JsonHelpers.cpp">
+      <Filter>Misc</Filter>
+    </ClCompile>
+    <ClCompile Include="Misc\MeshEffect.cpp">
+      <Filter>Misc</Filter>
+    </ClCompile>
+    <ClCompile Include="Navmesh\NavMesh.cpp">
+      <Filter>Navmesh</Filter>
+    </ClCompile>
+    <ClCompile Include="Physics\HeightMap.cpp">
+      <Filter>Physics</Filter>
+    </ClCompile>
+    <ClCompile Include="Physics\PhysicsCommon.cpp">
+      <Filter>Physics</Filter>
+    </ClCompile>
+    <ClCompile Include="Physics\PhysicsMesh.cpp">
+      <Filter>Physics</Filter>
+    </ClCompile>
+    <ClCompile Include="Physics\PhysicsWorld.cpp">
+      <Filter>Physics</Filter>
+    </ClCompile>
+    <ClCompile Include="Renderer\Materials\Material.cpp">
+      <Filter>Renderer\Materials</Filter>
+    </ClCompile>
+    <ClCompile Include="Renderer\Particles\ParticleEmitter.cpp">
+      <Filter>Renderer\Particles</Filter>
+    </ClCompile>
+    <ClCompile Include="Renderer\Particles\ParticleSystem.cpp">
+      <Filter>Renderer\Particles</Filter>
+    </ClCompile>
+    <ClCompile Include="Renderer\RHI\DX11IncludeHandler.cpp">
+      <Filter>Renderer\RHI</Filter>
+    </ClCompile>
+    <ClCompile Include="Renderer\RHI\GBuffer.cpp">
+      <Filter>Renderer\RHI</Filter>
+    </ClCompile>
+    <ClCompile Include="Renderer\RHI\GraphicsCommandList.cpp">
+      <Filter>Renderer\RHI</Filter>
+    </ClCompile>
+    <ClCompile Include="Renderer\RHI\Objects\Buffer.cpp">
+      <Filter>Renderer\RHI\Objects</Filter>
+    </ClCompile>
+    <ClCompile Include="Renderer\RHI\Objects\Camera.cpp">
+      <Filter>Renderer\RHI\Objects</Filter>
+    </ClCompile>
+    <ClCompile Include="Renderer\RHI\Objects\Decal.cpp">
+      <Filter>Renderer\RHI\Objects</Filter>
+    </ClCompile>
+    <ClCompile Include="Renderer\RHI\Objects\Mesh.cpp">
+      <Filter>Renderer\RHI\Objects</Filter>
+    </ClCompile>
+    <ClCompile Include="Renderer\RHI\Objects\Sampler.cpp">
+      <Filter>Renderer\RHI\Objects</Filter>
+    </ClCompile>
+    <ClCompile Include="Renderer\RHI\Objects\Shader.cpp">
+      <Filter>Renderer\RHI\Objects</Filter>
+    </ClCompile>
+    <ClCompile Include="Renderer\RHI\Objects\Texture.cpp">
+      <Filter>Renderer\RHI\Objects</Filter>
+    </ClCompile>
+    <ClCompile Include="Renderer\RHI\Objects\Vertex.cpp">
+      <Filter>Renderer\RHI\Objects</Filter>
+    </ClCompile>
+    <ClCompile Include="Renderer\RHI\PipelineStateObject.cpp">
+      <Filter>Renderer\RHI</Filter>
+    </ClCompile>
+    <ClCompile Include="Renderer\RHI\RHI.cpp">
+      <Filter>Renderer\RHI</Filter>
+    </ClCompile>
+    <ClCompile Include="Renderer\RHI\ShaderReflectionInfo.cpp">
+      <Filter>Renderer\RHI</Filter>
+    </ClCompile>
+    <ClCompile Include="Renderer\Renderer.cpp">
+      <Filter>Renderer</Filter>
+    </ClCompile>
+    <ClCompile Include="Renderer\UI\Font.cpp">
+      <Filter>Renderer\UI</Filter>
+    </ClCompile>
+    <ClCompile Include="Renderer\UI\TextWidget.cpp">
+      <Filter>Renderer\UI</Filter>
+    </ClCompile>
+    <ClCompile Include="Renderer\UI\UILoader.cpp">
+      <Filter>Renderer\UI</Filter>
+    </ClCompile>
+    <ClCompile Include="ResourceSystem\AssetExporter.cpp">
+      <Filter>ResourceSystem</Filter>
+    </ClCompile>
+    <ClCompile Include="ResourceSystem\AssetLibrary.cpp">
+      <Filter>ResourceSystem</Filter>
+    </ClCompile>
+    <ClCompile Include="ResourceSystem\LevelImporter.cpp">
+      <Filter>ResourceSystem</Filter>
+    </ClCompile>
+    <ClCompile Include="ResourceSystem\ModelLoader.cpp">
+      <Filter>ResourceSystem</Filter>
+    </ClCompile>
+    <ClCompile Include="Scene\Animation\AnimationEventManager.cpp">
+      <Filter>Scene\Animation</Filter>
+    </ClCompile>
+    <ClCompile Include="Scene\Animation\AnimationManager.cpp">
+      <Filter>Scene\Animation</Filter>
+    </ClCompile>
+    <ClCompile Include="Scene\Animation\AnimationTree.cpp">
+      <Filter>Scene\Animation</Filter>
+    </ClCompile>
+    <ClCompile Include="Scene\Animation\AnimationTreeState.cpp">
+      <Filter>Scene\Animation</Filter>
+    </ClCompile>
+    <ClCompile Include="Scene\Component.cpp">
+      <Filter>Scene</Filter>
+    </ClCompile>
+    <ClCompile Include="Scene\ComponentPool.cpp">
+      <Filter>Scene</Filter>
+    </ClCompile>
+    <ClCompile Include="Scene\EngineComponents\AnimationController.cpp">
+      <Filter>Scene\EngineComponents</Filter>
+    </ClCompile>
+    <ClCompile Include="Scene\EngineComponents\Animator.cpp">
+      <Filter>Scene\EngineComponents</Filter>
+    </ClCompile>
+    <ClCompile Include="Scene\EngineComponents\Geometry.cpp">
+      <Filter>Scene\EngineComponents</Filter>
+    </ClCompile>
+    <ClCompile Include="Scene\EngineComponents\Light.cpp">
+      <Filter>Scene\EngineComponents</Filter>
+    </ClCompile>
+    <ClCompile Include="Scene\EngineComponents\Rigidbody.cpp">
+      <Filter>Scene\EngineComponents</Filter>
+    </ClCompile>
+    <ClCompile Include="Scene\EngineComponents\SpringArmCameraController.cpp">
+      <Filter>Scene\EngineComponents</Filter>
+    </ClCompile>
+    <ClCompile Include="Scene\Entity.cpp">
+      <Filter>Scene</Filter>
+    </ClCompile>
+    <ClCompile Include="Scene\EntityPool.cpp">
+      <Filter>Scene</Filter>
+    </ClCompile>
+    <ClCompile Include="Scene\GridCell.cpp">
+      <Filter>Scene</Filter>
+    </ClCompile>
+    <ClCompile Include="Scene\Scene.cpp">
+      <Filter>Scene</Filter>
+    </ClCompile>
+    <ClCompile Include="MarioController.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <FxCompile Include="Renderer\Shaders\Lighting\Brdf_LUT_PS.hlsl">
+      <Filter>Renderer\Shaders\Lighting</Filter>
+    </FxCompile>
+    <FxCompile Include="Renderer\Shaders\Lighting\CubeShadow_GS.hlsl">
+      <Filter>Renderer\Shaders\Lighting</Filter>
+    </FxCompile>
+    <FxCompile Include="Renderer\Shaders\Lighting\DeferredAmbientLight_PS.hlsl">
+      <Filter>Renderer\Shaders\Lighting</Filter>
+    </FxCompile>
+    <FxCompile Include="Renderer\Shaders\Lighting\DeferredDirectionalLight_PS.hlsl">
+      <Filter>Renderer\Shaders\Lighting</Filter>
+    </FxCompile>
+    <FxCompile Include="Renderer\Shaders\Lighting\DeferredPointLight_PS.hlsl">
+      <Filter>Renderer\Shaders\Lighting</Filter>
+    </FxCompile>
+    <FxCompile Include="Renderer\Shaders\Lighting\DeferredSpotLight_PS.hlsl">
+      <Filter>Renderer\Shaders\Lighting</Filter>
+    </FxCompile>
+    <FxCompile Include="Renderer\Shaders\Lighting\Lit_PS.hlsl">
+      <Filter>Renderer\Shaders\Lighting</Filter>
+    </FxCompile>
+    <FxCompile Include="Renderer\Shaders\Lighting\Unlit_PS.hlsl">
+      <Filter>Renderer\Shaders\Lighting</Filter>
+    </FxCompile>
+    <FxCompile Include="Renderer\Shaders\Particles\Particle_GS.hlsl">
+      <Filter>Renderer\Shaders\Particles</Filter>
+    </FxCompile>
+    <FxCompile Include="Renderer\Shaders\Particles\Particle_PS.hlsl">
+      <Filter>Renderer\Shaders\Particles</Filter>
+    </FxCompile>
+    <FxCompile Include="Renderer\Shaders\Particles\Particle_VS.hlsl">
+      <Filter>Renderer\Shaders\Particles</Filter>
+    </FxCompile>
+    <FxCompile Include="Renderer\Shaders\PostProcessing\BloomApply_PS.hlsl">
+      <Filter>Renderer\Shaders\PostProcessing</Filter>
+    </FxCompile>
+    <FxCompile Include="Renderer\Shaders\PostProcessing\BloomDownsample_PS.hlsl">
+      <Filter>Renderer\Shaders\PostProcessing</Filter>
+    </FxCompile>
+    <FxCompile Include="Renderer\Shaders\PostProcessing\BloomUpsample_PS.hlsl">
+      <Filter>Renderer\Shaders\PostProcessing</Filter>
+    </FxCompile>
+    <FxCompile Include="Renderer\Shaders\PostProcessing\TonemapCopy_PS.hlsl">
+      <Filter>Renderer\Shaders\PostProcessing</Filter>
+    </FxCompile>
+    <FxCompile Include="Renderer\Shaders\PostProcessing\VBAO_PS.hlsl">
+      <Filter>Renderer\Shaders\PostProcessing</Filter>
+    </FxCompile>
+    <FxCompile Include="Renderer\Shaders\ShaderUtils\Copy_PS.hlsl">
+      <Filter>Renderer\Shaders\ShaderUtils</Filter>
+    </FxCompile>
+    <FxCompile Include="Renderer\Shaders\ShaderUtils\Copy_VS.hlsl">
+      <Filter>Renderer\Shaders\ShaderUtils</Filter>
+    </FxCompile>
+    <FxCompile Include="Renderer\Shaders\ShaderUtils\DebugCopy_PS.hlsl">
+      <Filter>Renderer\Shaders\ShaderUtils</Filter>
+    </FxCompile>
+    <FxCompile Include="Renderer\Shaders\ShaderUtils\Decal_PS.hlsl">
+      <Filter>Renderer\Shaders\ShaderUtils</Filter>
+    </FxCompile>
+    <FxCompile Include="Renderer\Shaders\ShaderUtils\Decal_VS.hlsl">
+      <Filter>Renderer\Shaders\ShaderUtils</Filter>
+    </FxCompile>
+    <FxCompile Include="Renderer\Shaders\ShaderUtils\Deferred_PS.hlsl">
+      <Filter>Renderer\Shaders\ShaderUtils</Filter>
+    </FxCompile>
+    <FxCompile Include="Renderer\Shaders\ShaderUtils\Lines_PS.hlsl">
+      <Filter>Renderer\Shaders\ShaderUtils</Filter>
+    </FxCompile>
+    <FxCompile Include="Renderer\Shaders\ShaderUtils\Lines_VS.hlsl">
+      <Filter>Renderer\Shaders\ShaderUtils</Filter>
+    </FxCompile>
+    <FxCompile Include="Renderer\Shaders\ShaderUtils\Quad_VS.hlsl">
+      <Filter>Renderer\Shaders\ShaderUtils</Filter>
+    </FxCompile>
+    <FxCompile Include="Renderer\Shaders\ShaderUtils\Surface_VS.hlsl">
+      <Filter>Renderer\Shaders\ShaderUtils</Filter>
+    </FxCompile>
+    <FxCompile Include="Renderer\Shaders\UI\Font_PS.hlsl">
+      <Filter>Renderer\Shaders\UI</Filter>
+    </FxCompile>
+    <FxCompile Include="Renderer\Shaders\UI\Font_VS.hlsl">
+      <Filter>Renderer\Shaders\UI</Filter>
+    </FxCompile>
+    <FxCompile Include="Renderer\Shaders\UI\ScreenSurface_VS.hlsl">
+      <Filter>Renderer\Shaders\UI</Filter>
+    </FxCompile>
+    <FxCompile Include="Renderer\Shaders\UI\UIRender_PS.hlsl">
+      <Filter>Renderer\Shaders\UI</Filter>
+    </FxCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Renderer\Shaders\Common.hlsli">
+      <Filter>Renderer\Shaders</Filter>
+    </None>
+    <None Include="Renderer\Shaders\Lighting\LUTFunctions.hlsli">
+      <Filter>Renderer\Shaders\Lighting</Filter>
+    </None>
+    <None Include="Renderer\Shaders\Lighting\Lighting.hlsli">
+      <Filter>Renderer\Shaders\Lighting</Filter>
+    </None>
+    <None Include="Renderer\Shaders\Materials\M_BeachWater.hlsli">
+      <Filter>Renderer\Shaders\Materials</Filter>
+    </None>
+    <None Include="Renderer\Shaders\Materials\M_DefaultUI.hlsli">
+      <Filter>Renderer\Shaders\Materials</Filter>
+    </None>
+    <None Include="Renderer\Shaders\Materials\M_DioramaWater.hlsli">
+      <Filter>Renderer\Shaders\Materials</Filter>
+    </None>
+    <None Include="Renderer\Shaders\Materials\M_Landscape.hlsli">
+      <Filter>Renderer\Shaders\Materials</Filter>
+    </None>
+    <None Include="Renderer\Shaders\Materials\M_PBR_Blend.hlsli">
+      <Filter>Renderer\Shaders\Materials</Filter>
+    </None>
+    <None Include="Renderer\Shaders\Materials\M_PBR_Default.hlsli">
+      <Filter>Renderer\Shaders\Materials</Filter>
+    </None>
+    <None Include="Renderer\Shaders\Materials\M_PBR_Simple.hlsli">
+      <Filter>Renderer\Shaders\Materials</Filter>
+    </None>
+    <None Include="Renderer\Shaders\Materials\M_PBR_Triplanar.hlsli">
+      <Filter>Renderer\Shaders\Materials</Filter>
+    </None>
+    <None Include="Renderer\Shaders\Materials\M_PanerWithFade.hlsli">
+      <Filter>Renderer\Shaders\Materials</Filter>
+    </None>
+    <None Include="Renderer\Shaders\Materials\M_SerratedGrasp_Claw.hlsli">
+      <Filter>Renderer\Shaders\Materials</Filter>
+    </None>
+    <None Include="Renderer\Shaders\Materials\M_Simple_VFX.hlsli">
+      <Filter>Renderer\Shaders\Materials</Filter>
+    </None>
+    <None Include="Renderer\Shaders\Materials\M_Water_GerstnerFlipbook.hlsli">
+      <Filter>Renderer\Shaders\Materials</Filter>
+    </None>
+    <None Include="Renderer\Shaders\Materials\M_projectile_Cone.hlsli">
+      <Filter>Renderer\Shaders\Materials</Filter>
+    </None>
+    <None Include="Renderer\Shaders\Materials\Material.hlsli">
+      <Filter>Renderer\Shaders\Materials</Filter>
+    </None>
+    <None Include="Renderer\Shaders\Materials\MaterialParameters.hlsli">
+      <Filter>Renderer\Shaders\Materials</Filter>
+    </None>
+    <None Include="Renderer\Shaders\Materials\Slide.hlsli">
+      <Filter>Renderer\Shaders\Materials</Filter>
+    </None>
+    <None Include="Renderer\Shaders\Materials\SolidColor.hlsli">
+      <Filter>Renderer\Shaders\Materials</Filter>
+    </None>
+    <None Include="Renderer\Shaders\Materials\TestMaterial.hlsli">
+      <Filter>Renderer\Shaders\Materials</Filter>
+    </None>
+    <None Include="Renderer\Shaders\Materials\Textured.hlsli">
+      <Filter>Renderer\Shaders\Materials</Filter>
+    </None>
+    <None Include="Renderer\Shaders\Materials\UI_Ball.hlsli">
+      <Filter>Renderer\Shaders\Materials</Filter>
+    </None>
+    <None Include="Renderer\Shaders\Particles\ParticleCommon.hlsli">
+      <Filter>Renderer\Shaders\Particles</Filter>
+    </None>
+    <None Include="Renderer\Shaders\PostProcessing\Tonemap.hlsli">
+      <Filter>Renderer\Shaders\PostProcessing</Filter>
+    </None>
+    <None Include="Renderer\Shaders\ShaderUtils\DitherUtils.hlsli">
+      <Filter>Renderer\Shaders\ShaderUtils</Filter>
+    </None>
+    <None Include="Renderer\Shaders\ShaderUtils\GBuffer.hlsli">
+      <Filter>Renderer\Shaders\ShaderUtils</Filter>
+    </None>
+    <None Include="Renderer\Shaders\ShaderUtils\Samplers.hlsli">
+      <Filter>Renderer\Shaders\ShaderUtils</Filter>
+    </None>
+  </ItemGroup>
+</Project>

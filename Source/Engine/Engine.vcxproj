@@ -1,0 +1,527 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="FastDebug|x64">
+      <Configuration>FastDebug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{DBC7D3B0-C769-FE86-B024-12DB9C6585D7}</ProjectGuid>
+    <IgnoreWarnCompileDuplicatedFilename>true</IgnoreWarnCompileDuplicatedFilename>
+    <Keyword>Win32Proj</Keyword>
+    <RootNamespace>Engine</RootNamespace>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <CharacterSet>Unicode</CharacterSet>
+    <PlatformToolset>v145</PlatformToolset>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='FastDebug|x64'" Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <CharacterSet>Unicode</CharacterSet>
+    <PlatformToolset>v145</PlatformToolset>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <CharacterSet>Unicode</CharacterSet>
+    <PlatformToolset>v145</PlatformToolset>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings">
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='FastDebug|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <OutDir>$(ProjectDir)..\..\Lib\</OutDir>
+    <IntDir>$(ProjectDir)..\..\Intermediate\Debug\Engine\</IntDir>
+    <TargetName>Engine_Debug</TargetName>
+    <TargetExt>.lib</TargetExt>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='FastDebug|x64'">
+    <OutDir>$(ProjectDir)..\..\Lib\</OutDir>
+    <IntDir>$(ProjectDir)..\..\Intermediate\FastDebug\Engine\</IntDir>
+    <TargetName>Engine_FastDebug</TargetName>
+    <TargetExt>.lib</TargetExt>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <OutDir>$(ProjectDir)..\..\Lib\</OutDir>
+    <IntDir>$(ProjectDir)..\..\Intermediate\Release\Engine\</IntDir>
+    <TargetName>Engine_Release</TargetName>
+    <TargetExt>.lib</TargetExt>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <ClCompile>
+      <PrecompiledHeader>Use</PrecompiledHeader>
+      <PrecompiledHeaderFile>Engine.pch.h</PrecompiledHeaderFile>
+      <WarningLevel>Level4</WarningLevel>
+      <PreprocessorDefinitions>_ANYDEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>..\Game;.;..\CommonUtilities;..\ThirdParty\nlohmann;..;..\..\Intermediate\INTERNAL_Shaders;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <Optimization>Disabled</Optimization>
+      <RuntimeLibrary>MultiThreadedDebugDLL</RuntimeLibrary>
+      <LanguageStandard>stdcpp20</LanguageStandard>
+      <ExternalWarningLevel>Level3</ExternalWarningLevel>
+    </ClCompile>
+    <FxCompile>
+      <AdditionalIncludeDirectories>Renderer\Shaders;Renderer\Shaders\Lighting;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <ShaderModel>5.0</ShaderModel>
+    </FxCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+    </Link>
+    <ProjectReference>
+    </ProjectReference>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='FastDebug|x64'">
+    <ClCompile>
+      <PrecompiledHeader>Use</PrecompiledHeader>
+      <PrecompiledHeaderFile>Engine.pch.h</PrecompiledHeaderFile>
+      <WarningLevel>Level4</WarningLevel>
+      <PreprocessorDefinitions>_FASTDEBUG;_ANYDEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>..\Game;.;..\CommonUtilities;..\ThirdParty\nlohmann;..;..\..\Intermediate\INTERNAL_Shaders;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <Optimization>Disabled</Optimization>
+      <RuntimeLibrary>MultiThreadedDLL</RuntimeLibrary>
+      <LanguageStandard>stdcpp20</LanguageStandard>
+      <ExternalWarningLevel>Level3</ExternalWarningLevel>
+    </ClCompile>
+    <FxCompile>
+      <AdditionalIncludeDirectories>Renderer\Shaders;Renderer\Shaders\Lighting;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <ShaderModel>5.0</ShaderModel>
+    </FxCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+    </Link>
+    <ProjectReference>
+    </ProjectReference>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <ClCompile>
+      <PrecompiledHeader>Use</PrecompiledHeader>
+      <PrecompiledHeaderFile>Engine.pch.h</PrecompiledHeaderFile>
+      <WarningLevel>Level4</WarningLevel>
+      <AdditionalIncludeDirectories>..\Game;.;..\CommonUtilities;..\ThirdParty\nlohmann;..;..\..\Intermediate\INTERNAL_Shaders;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <Optimization>Disabled</Optimization>
+      <RuntimeLibrary>MultiThreadedDLL</RuntimeLibrary>
+      <LanguageStandard>stdcpp20</LanguageStandard>
+      <ExternalWarningLevel>Level3</ExternalWarningLevel>
+    </ClCompile>
+    <FxCompile>
+      <AdditionalIncludeDirectories>Renderer\Shaders;Renderer\Shaders\Lighting;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <ShaderModel>5.0</ShaderModel>
+    </FxCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+    </Link>
+    <ProjectReference>
+    </ProjectReference>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClInclude Include="Audio\AudioManager.h" />
+    <ClInclude Include="Config\Config.h" />
+    <ClInclude Include="DebugConsole\DebugConsole.h" />
+    <ClInclude Include="Engine.h" />
+    <ClInclude Include="Engine.pch.h" />
+    <ClInclude Include="Events\Event.h" />
+    <ClInclude Include="Events\EventBus.hpp" />
+    <ClInclude Include="Events\EventManager.h" />
+    <ClInclude Include="Inventory\InventorySlot.h" />
+    <ClInclude Include="Inventory\Invetory.h" />
+    <ClInclude Include="Inventory\Item.h" />
+    <ClInclude Include="MarioController.h" />
+    <ClInclude Include="Misc\JsonHelpers.h" />
+    <ClInclude Include="Misc\MeshEffect.h" />
+    <ClInclude Include="Navmesh\NavMesh.h" />
+    <ClInclude Include="Navmesh\NavMeshStructs.h" />
+    <ClInclude Include="Navmesh\NavMesh_AStar.hpp" />
+    <ClInclude Include="Physics\Box3DTranslations.h" />
+    <ClInclude Include="Physics\HeightMap.h" />
+    <ClInclude Include="Physics\PhysicsCommon.h" />
+    <ClInclude Include="Physics\PhysicsMesh.h" />
+    <ClInclude Include="Physics\PhysicsWorld.h" />
+    <ClInclude Include="Renderer\Materials\Material.h" />
+    <ClInclude Include="Renderer\Materials\MaterialHelpers.h" />
+    <ClInclude Include="Renderer\Materials\MaterialInterface.h" />
+    <ClInclude Include="Renderer\Particles\ParticleEmitter.h" />
+    <ClInclude Include="Renderer\Particles\ParticleSystem.h" />
+    <ClInclude Include="Renderer\RHI\DX11IncludeHandler.h" />
+    <ClInclude Include="Renderer\RHI\GBuffer.h" />
+    <ClInclude Include="Renderer\RHI\GraphicsCommandList.h" />
+    <ClInclude Include="Renderer\RHI\Objects\Buffer.h" />
+    <ClInclude Include="Renderer\RHI\Objects\Camera.h" />
+    <ClInclude Include="Renderer\RHI\Objects\ConstantBuffers.h" />
+    <ClInclude Include="Renderer\RHI\Objects\Decal.h" />
+    <ClInclude Include="Renderer\RHI\Objects\Mesh.h" />
+    <ClInclude Include="Renderer\RHI\Objects\Sampler.h" />
+    <ClInclude Include="Renderer\RHI\Objects\Shader.h" />
+    <ClInclude Include="Renderer\RHI\Objects\Texture.h" />
+    <ClInclude Include="Renderer\RHI\Objects\Vertex.h" />
+    <ClInclude Include="Renderer\RHI\PipelineStateObject.h" />
+    <ClInclude Include="Renderer\RHI\RHI.h" />
+    <ClInclude Include="Renderer\RHI\RHIStructs.h" />
+    <ClInclude Include="Renderer\RHI\ShaderReflectionInfo.h" />
+    <ClInclude Include="Renderer\Renderer.h" />
+    <ClInclude Include="Renderer\UI\Font.h" />
+    <ClInclude Include="Renderer\UI\TextWidget.h" />
+    <ClInclude Include="Renderer\UI\UILoader.h" />
+    <ClInclude Include="ResourceSystem\AssetExporter.h" />
+    <ClInclude Include="ResourceSystem\AssetLibrary.h" />
+    <ClInclude Include="ResourceSystem\AssetLibrary.inl" />
+    <ClInclude Include="ResourceSystem\Blackboard.hpp" />
+    <ClInclude Include="ResourceSystem\LevelImporter.h" />
+    <ClInclude Include="ResourceSystem\ModelLoader.h" />
+    <ClInclude Include="Scene\Animation\Animation.h" />
+    <ClInclude Include="Scene\Animation\AnimationEvent.h" />
+    <ClInclude Include="Scene\Animation\AnimationEventManager.h" />
+    <ClInclude Include="Scene\Animation\AnimationManager.h" />
+    <ClInclude Include="Scene\Animation\AnimationTree.h" />
+    <ClInclude Include="Scene\Animation\AnimationTreeState.h" />
+    <ClInclude Include="Scene\Component.h" />
+    <ClInclude Include="Scene\ComponentPool.h" />
+    <ClInclude Include="Scene\CustomComponentRegistry.h" />
+    <ClInclude Include="Scene\EngineComponents\AnimationController.h" />
+    <ClInclude Include="Scene\EngineComponents\Animator.h" />
+    <ClInclude Include="Scene\EngineComponents\Geometry.h" />
+    <ClInclude Include="Scene\EngineComponents\Light.h" />
+    <ClInclude Include="Scene\EngineComponents\MiscComponents.h" />
+    <ClInclude Include="Scene\EngineComponents\Rigidbody.h" />
+    <ClInclude Include="Scene\EngineComponents\SpringArmCameraController.h" />
+    <ClInclude Include="Scene\Entity.h" />
+    <ClInclude Include="Scene\EntityPool.h" />
+    <ClInclude Include="Scene\GridCell.h" />
+    <ClInclude Include="Scene\Scene.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="Audio\AudioManager.cpp" />
+    <ClCompile Include="Config\Config.cpp" />
+    <ClCompile Include="DebugConsole\DebugConsole.cpp" />
+    <ClCompile Include="Engine.cpp" />
+    <ClCompile Include="Engine.pch.cpp">
+      <PrecompiledHeader>Create</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="Inventory\InventorySlot.cpp" />
+    <ClCompile Include="Inventory\Invetory.cpp" />
+    <ClCompile Include="Inventory\Item.cpp" />
+    <ClCompile Include="MarioController.cpp" />
+    <ClCompile Include="Misc\JsonHelpers.cpp" />
+    <ClCompile Include="Misc\MeshEffect.cpp" />
+    <ClCompile Include="Navmesh\NavMesh.cpp" />
+    <ClCompile Include="Physics\HeightMap.cpp" />
+    <ClCompile Include="Physics\PhysicsCommon.cpp" />
+    <ClCompile Include="Physics\PhysicsMesh.cpp" />
+    <ClCompile Include="Physics\PhysicsWorld.cpp" />
+    <ClCompile Include="Renderer\Materials\Material.cpp" />
+    <ClCompile Include="Renderer\Particles\ParticleEmitter.cpp" />
+    <ClCompile Include="Renderer\Particles\ParticleSystem.cpp" />
+    <ClCompile Include="Renderer\RHI\DX11IncludeHandler.cpp" />
+    <ClCompile Include="Renderer\RHI\GBuffer.cpp" />
+    <ClCompile Include="Renderer\RHI\GraphicsCommandList.cpp" />
+    <ClCompile Include="Renderer\RHI\Objects\Buffer.cpp" />
+    <ClCompile Include="Renderer\RHI\Objects\Camera.cpp" />
+    <ClCompile Include="Renderer\RHI\Objects\Decal.cpp" />
+    <ClCompile Include="Renderer\RHI\Objects\Mesh.cpp" />
+    <ClCompile Include="Renderer\RHI\Objects\Sampler.cpp" />
+    <ClCompile Include="Renderer\RHI\Objects\Shader.cpp" />
+    <ClCompile Include="Renderer\RHI\Objects\Texture.cpp" />
+    <ClCompile Include="Renderer\RHI\Objects\Vertex.cpp" />
+    <ClCompile Include="Renderer\RHI\PipelineStateObject.cpp" />
+    <ClCompile Include="Renderer\RHI\RHI.cpp" />
+    <ClCompile Include="Renderer\RHI\ShaderReflectionInfo.cpp" />
+    <ClCompile Include="Renderer\Renderer.cpp" />
+    <ClCompile Include="Renderer\UI\Font.cpp" />
+    <ClCompile Include="Renderer\UI\TextWidget.cpp" />
+    <ClCompile Include="Renderer\UI\UILoader.cpp" />
+    <ClCompile Include="ResourceSystem\AssetExporter.cpp" />
+    <ClCompile Include="ResourceSystem\AssetLibrary.cpp" />
+    <ClCompile Include="ResourceSystem\LevelImporter.cpp" />
+    <ClCompile Include="ResourceSystem\ModelLoader.cpp" />
+    <ClCompile Include="Scene\Animation\AnimationEventManager.cpp" />
+    <ClCompile Include="Scene\Animation\AnimationManager.cpp" />
+    <ClCompile Include="Scene\Animation\AnimationTree.cpp" />
+    <ClCompile Include="Scene\Animation\AnimationTreeState.cpp" />
+    <ClCompile Include="Scene\Component.cpp" />
+    <ClCompile Include="Scene\ComponentPool.cpp" />
+    <ClCompile Include="Scene\EngineComponents\AnimationController.cpp" />
+    <ClCompile Include="Scene\EngineComponents\Animator.cpp" />
+    <ClCompile Include="Scene\EngineComponents\Geometry.cpp" />
+    <ClCompile Include="Scene\EngineComponents\Light.cpp" />
+    <ClCompile Include="Scene\EngineComponents\Rigidbody.cpp" />
+    <ClCompile Include="Scene\EngineComponents\SpringArmCameraController.cpp" />
+    <ClCompile Include="Scene\Entity.cpp" />
+    <ClCompile Include="Scene\EntityPool.cpp" />
+    <ClCompile Include="Scene\GridCell.cpp" />
+    <ClCompile Include="Scene\Scene.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <FxCompile Include="Renderer\Shaders\Lighting\Brdf_LUT_PS.hlsl">
+      <ShaderType>Pixel</ShaderType>
+      <VariableName>INTERNAL_Brdf_LUT_PS_ByteCode</VariableName>
+      <HeaderFileOutput>../../Intermediate/INTERNAL_Shaders/INTERNAL_Brdf_LUT_PS.h</HeaderFileOutput>
+      <ObjectFileOutput>
+      </ObjectFileOutput>
+    </FxCompile>
+    <FxCompile Include="Renderer\Shaders\Lighting\CubeShadow_GS.hlsl">
+      <ShaderType>Geometry</ShaderType>
+      <VariableName>INTERNAL_CubeShadow_GS_ByteCode</VariableName>
+      <HeaderFileOutput>../../Intermediate/INTERNAL_Shaders/INTERNAL_CubeShadow_GS.h</HeaderFileOutput>
+      <ObjectFileOutput>
+      </ObjectFileOutput>
+    </FxCompile>
+    <FxCompile Include="Renderer\Shaders\Lighting\DeferredAmbientLight_PS.hlsl">
+      <ShaderType>Pixel</ShaderType>
+      <VariableName>INTERNAL_DeferredAmbientLight_PS_ByteCode</VariableName>
+      <HeaderFileOutput>../../Intermediate/INTERNAL_Shaders/INTERNAL_DeferredAmbientLight_PS.h</HeaderFileOutput>
+      <ObjectFileOutput>
+      </ObjectFileOutput>
+    </FxCompile>
+    <FxCompile Include="Renderer\Shaders\Lighting\DeferredDirectionalLight_PS.hlsl">
+      <ShaderType>Pixel</ShaderType>
+      <VariableName>INTERNAL_DeferredDirectionalLight_PS_ByteCode</VariableName>
+      <HeaderFileOutput>../../Intermediate/INTERNAL_Shaders/INTERNAL_DeferredDirectionalLight_PS.h</HeaderFileOutput>
+      <ObjectFileOutput>
+      </ObjectFileOutput>
+    </FxCompile>
+    <FxCompile Include="Renderer\Shaders\Lighting\DeferredPointLight_PS.hlsl">
+      <ShaderType>Pixel</ShaderType>
+      <VariableName>INTERNAL_DeferredPointLight_PS_ByteCode</VariableName>
+      <HeaderFileOutput>../../Intermediate/INTERNAL_Shaders/INTERNAL_DeferredPointLight_PS.h</HeaderFileOutput>
+      <ObjectFileOutput>
+      </ObjectFileOutput>
+    </FxCompile>
+    <FxCompile Include="Renderer\Shaders\Lighting\DeferredSpotLight_PS.hlsl">
+      <ShaderType>Pixel</ShaderType>
+      <VariableName>INTERNAL_DeferredSpotLight_PS_ByteCode</VariableName>
+      <HeaderFileOutput>../../Intermediate/INTERNAL_Shaders/INTERNAL_DeferredSpotLight_PS.h</HeaderFileOutput>
+      <ObjectFileOutput>
+      </ObjectFileOutput>
+    </FxCompile>
+    <FxCompile Include="Renderer\Shaders\Lighting\Lit_PS.hlsl">
+      <ShaderType>Pixel</ShaderType>
+      <VariableName>INTERNAL_Lit_PS_ByteCode</VariableName>
+      <HeaderFileOutput>../../Intermediate/INTERNAL_Shaders/INTERNAL_Lit_PS.h</HeaderFileOutput>
+      <ObjectFileOutput>
+      </ObjectFileOutput>
+    </FxCompile>
+    <FxCompile Include="Renderer\Shaders\Lighting\Unlit_PS.hlsl">
+      <ShaderType>Pixel</ShaderType>
+      <VariableName>INTERNAL_Unlit_PS_ByteCode</VariableName>
+      <HeaderFileOutput>../../Intermediate/INTERNAL_Shaders/INTERNAL_Unlit_PS.h</HeaderFileOutput>
+      <ObjectFileOutput>
+      </ObjectFileOutput>
+    </FxCompile>
+    <FxCompile Include="Renderer\Shaders\Particles\Particle_GS.hlsl">
+      <ShaderType>Geometry</ShaderType>
+      <VariableName>INTERNAL_Particle_GS_ByteCode</VariableName>
+      <HeaderFileOutput>../../Intermediate/INTERNAL_Shaders/INTERNAL_Particle_GS.h</HeaderFileOutput>
+      <ObjectFileOutput>
+      </ObjectFileOutput>
+    </FxCompile>
+    <FxCompile Include="Renderer\Shaders\Particles\Particle_PS.hlsl">
+      <ShaderType>Pixel</ShaderType>
+      <VariableName>INTERNAL_Particle_PS_ByteCode</VariableName>
+      <HeaderFileOutput>../../Intermediate/INTERNAL_Shaders/INTERNAL_Particle_PS.h</HeaderFileOutput>
+      <ObjectFileOutput>
+      </ObjectFileOutput>
+    </FxCompile>
+    <FxCompile Include="Renderer\Shaders\Particles\Particle_VS.hlsl">
+      <ShaderType>Vertex</ShaderType>
+      <VariableName>INTERNAL_Particle_VS_ByteCode</VariableName>
+      <HeaderFileOutput>../../Intermediate/INTERNAL_Shaders/INTERNAL_Particle_VS.h</HeaderFileOutput>
+      <ObjectFileOutput>
+      </ObjectFileOutput>
+      <AdditionalOptions>/WX %(AdditionalOptions)</AdditionalOptions>
+    </FxCompile>
+    <FxCompile Include="Renderer\Shaders\PostProcessing\BloomApply_PS.hlsl">
+      <ShaderType>Pixel</ShaderType>
+      <VariableName>INTERNAL_BloomApply_PS_ByteCode</VariableName>
+      <HeaderFileOutput>../../Intermediate/INTERNAL_Shaders/INTERNAL_BloomApply_PS.h</HeaderFileOutput>
+      <ObjectFileOutput>
+      </ObjectFileOutput>
+    </FxCompile>
+    <FxCompile Include="Renderer\Shaders\PostProcessing\BloomDownsample_PS.hlsl">
+      <ShaderType>Pixel</ShaderType>
+      <VariableName>INTERNAL_BloomDownsample_PS_ByteCode</VariableName>
+      <HeaderFileOutput>../../Intermediate/INTERNAL_Shaders/INTERNAL_BloomDownsample_PS.h</HeaderFileOutput>
+      <ObjectFileOutput>
+      </ObjectFileOutput>
+    </FxCompile>
+    <FxCompile Include="Renderer\Shaders\PostProcessing\BloomUpsample_PS.hlsl">
+      <ShaderType>Pixel</ShaderType>
+      <VariableName>INTERNAL_BloomUpsample_PS_ByteCode</VariableName>
+      <HeaderFileOutput>../../Intermediate/INTERNAL_Shaders/INTERNAL_BloomUpsample_PS.h</HeaderFileOutput>
+      <ObjectFileOutput>
+      </ObjectFileOutput>
+    </FxCompile>
+    <FxCompile Include="Renderer\Shaders\PostProcessing\TonemapCopy_PS.hlsl">
+      <ShaderType>Pixel</ShaderType>
+      <VariableName>INTERNAL_TonemapCopy_PS_ByteCode</VariableName>
+      <HeaderFileOutput>../../Intermediate/INTERNAL_Shaders/INTERNAL_TonemapCopy_PS.h</HeaderFileOutput>
+      <ObjectFileOutput>
+      </ObjectFileOutput>
+    </FxCompile>
+    <FxCompile Include="Renderer\Shaders\PostProcessing\VBAO_PS.hlsl">
+      <ShaderType>Pixel</ShaderType>
+      <VariableName>INTERNAL_VBAO_PS_ByteCode</VariableName>
+      <HeaderFileOutput>../../Intermediate/INTERNAL_Shaders/INTERNAL_VBAO_PS.h</HeaderFileOutput>
+      <ObjectFileOutput>
+      </ObjectFileOutput>
+    </FxCompile>
+    <FxCompile Include="Renderer\Shaders\ShaderUtils\Copy_PS.hlsl">
+      <ShaderType>Pixel</ShaderType>
+      <VariableName>INTERNAL_Copy_PS_ByteCode</VariableName>
+      <HeaderFileOutput>../../Intermediate/INTERNAL_Shaders/INTERNAL_Copy_PS.h</HeaderFileOutput>
+      <ObjectFileOutput>
+      </ObjectFileOutput>
+    </FxCompile>
+    <FxCompile Include="Renderer\Shaders\ShaderUtils\Copy_VS.hlsl">
+      <ShaderType>Vertex</ShaderType>
+      <VariableName>INTERNAL_Copy_VS_ByteCode</VariableName>
+      <HeaderFileOutput>../../Intermediate/INTERNAL_Shaders/INTERNAL_Copy_VS.h</HeaderFileOutput>
+      <ObjectFileOutput>
+      </ObjectFileOutput>
+      <AdditionalOptions>/WX %(AdditionalOptions)</AdditionalOptions>
+    </FxCompile>
+    <FxCompile Include="Renderer\Shaders\ShaderUtils\DebugCopy_PS.hlsl">
+      <ShaderType>Pixel</ShaderType>
+      <VariableName>INTERNAL_DebugCopy_PS_ByteCode</VariableName>
+      <HeaderFileOutput>../../Intermediate/INTERNAL_Shaders/INTERNAL_DebugCopy_PS.h</HeaderFileOutput>
+      <ObjectFileOutput>
+      </ObjectFileOutput>
+    </FxCompile>
+    <FxCompile Include="Renderer\Shaders\ShaderUtils\Decal_PS.hlsl">
+      <ShaderType>Pixel</ShaderType>
+      <VariableName>INTERNAL_Decal_PS_ByteCode</VariableName>
+      <HeaderFileOutput>../../Intermediate/INTERNAL_Shaders/INTERNAL_Decal_PS.h</HeaderFileOutput>
+      <ObjectFileOutput>
+      </ObjectFileOutput>
+    </FxCompile>
+    <FxCompile Include="Renderer\Shaders\ShaderUtils\Decal_VS.hlsl">
+      <ShaderType>Vertex</ShaderType>
+      <VariableName>INTERNAL_Decal_VS_ByteCode</VariableName>
+      <HeaderFileOutput>../../Intermediate/INTERNAL_Shaders/INTERNAL_Decal_VS.h</HeaderFileOutput>
+      <ObjectFileOutput>
+      </ObjectFileOutput>
+      <AdditionalOptions>/WX %(AdditionalOptions)</AdditionalOptions>
+    </FxCompile>
+    <FxCompile Include="Renderer\Shaders\ShaderUtils\Deferred_PS.hlsl">
+      <ShaderType>Pixel</ShaderType>
+      <VariableName>INTERNAL_Deferred_PS_ByteCode</VariableName>
+      <HeaderFileOutput>../../Intermediate/INTERNAL_Shaders/INTERNAL_Deferred_PS.h</HeaderFileOutput>
+      <ObjectFileOutput>
+      </ObjectFileOutput>
+    </FxCompile>
+    <FxCompile Include="Renderer\Shaders\ShaderUtils\Lines_PS.hlsl">
+      <ShaderType>Pixel</ShaderType>
+      <VariableName>INTERNAL_Lines_PS_ByteCode</VariableName>
+      <HeaderFileOutput>../../Intermediate/INTERNAL_Shaders/INTERNAL_Lines_PS.h</HeaderFileOutput>
+      <ObjectFileOutput>
+      </ObjectFileOutput>
+    </FxCompile>
+    <FxCompile Include="Renderer\Shaders\ShaderUtils\Lines_VS.hlsl">
+      <ShaderType>Vertex</ShaderType>
+      <VariableName>INTERNAL_Lines_VS_ByteCode</VariableName>
+      <HeaderFileOutput>../../Intermediate/INTERNAL_Shaders/INTERNAL_Lines_VS.h</HeaderFileOutput>
+      <ObjectFileOutput>
+      </ObjectFileOutput>
+      <AdditionalOptions>/WX %(AdditionalOptions)</AdditionalOptions>
+    </FxCompile>
+    <FxCompile Include="Renderer\Shaders\ShaderUtils\Quad_VS.hlsl">
+      <ShaderType>Vertex</ShaderType>
+      <VariableName>INTERNAL_Quad_VS_ByteCode</VariableName>
+      <HeaderFileOutput>../../Intermediate/INTERNAL_Shaders/INTERNAL_Quad_VS.h</HeaderFileOutput>
+      <ObjectFileOutput>
+      </ObjectFileOutput>
+      <AdditionalOptions>/WX %(AdditionalOptions)</AdditionalOptions>
+    </FxCompile>
+    <FxCompile Include="Renderer\Shaders\ShaderUtils\Surface_VS.hlsl">
+      <ShaderType>Vertex</ShaderType>
+      <VariableName>INTERNAL_Surface_VS_ByteCode</VariableName>
+      <HeaderFileOutput>../../Intermediate/INTERNAL_Shaders/INTERNAL_Surface_VS.h</HeaderFileOutput>
+      <ObjectFileOutput>
+      </ObjectFileOutput>
+      <AdditionalOptions>/WX %(AdditionalOptions)</AdditionalOptions>
+    </FxCompile>
+    <FxCompile Include="Renderer\Shaders\UI\Font_PS.hlsl">
+      <ShaderType>Pixel</ShaderType>
+      <VariableName>INTERNAL_Font_PS_ByteCode</VariableName>
+      <HeaderFileOutput>../../Intermediate/INTERNAL_Shaders/INTERNAL_Font_PS.h</HeaderFileOutput>
+      <ObjectFileOutput>
+      </ObjectFileOutput>
+    </FxCompile>
+    <FxCompile Include="Renderer\Shaders\UI\Font_VS.hlsl">
+      <ShaderType>Vertex</ShaderType>
+      <VariableName>INTERNAL_Font_VS_ByteCode</VariableName>
+      <HeaderFileOutput>../../Intermediate/INTERNAL_Shaders/INTERNAL_Font_VS.h</HeaderFileOutput>
+      <ObjectFileOutput>
+      </ObjectFileOutput>
+      <AdditionalOptions>/WX %(AdditionalOptions)</AdditionalOptions>
+    </FxCompile>
+    <FxCompile Include="Renderer\Shaders\UI\ScreenSurface_VS.hlsl">
+      <ShaderType>Vertex</ShaderType>
+      <VariableName>INTERNAL_ScreenSurface_VS_ByteCode</VariableName>
+      <HeaderFileOutput>../../Intermediate/INTERNAL_Shaders/INTERNAL_ScreenSurface_VS.h</HeaderFileOutput>
+      <ObjectFileOutput>
+      </ObjectFileOutput>
+      <AdditionalOptions>/WX %(AdditionalOptions)</AdditionalOptions>
+    </FxCompile>
+    <FxCompile Include="Renderer\Shaders\UI\UIRender_PS.hlsl">
+      <ShaderType>Pixel</ShaderType>
+      <VariableName>INTERNAL_UIRender_PS_ByteCode</VariableName>
+      <HeaderFileOutput>../../Intermediate/INTERNAL_Shaders/INTERNAL_UIRender_PS.h</HeaderFileOutput>
+      <ObjectFileOutput>
+      </ObjectFileOutput>
+    </FxCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Renderer\Shaders\Common.hlsli" />
+    <None Include="Renderer\Shaders\Lighting\LUTFunctions.hlsli" />
+    <None Include="Renderer\Shaders\Lighting\Lighting.hlsli" />
+    <None Include="Renderer\Shaders\Materials\M_BeachWater.hlsli" />
+    <None Include="Renderer\Shaders\Materials\M_DefaultUI.hlsli" />
+    <None Include="Renderer\Shaders\Materials\M_DioramaWater.hlsli" />
+    <None Include="Renderer\Shaders\Materials\M_Landscape.hlsli" />
+    <None Include="Renderer\Shaders\Materials\M_PBR_Blend.hlsli" />
+    <None Include="Renderer\Shaders\Materials\M_PBR_Default.hlsli" />
+    <None Include="Renderer\Shaders\Materials\M_PBR_Simple.hlsli" />
+    <None Include="Renderer\Shaders\Materials\M_PBR_Triplanar.hlsli" />
+    <None Include="Renderer\Shaders\Materials\M_PanerWithFade.hlsli" />
+    <None Include="Renderer\Shaders\Materials\M_SerratedGrasp_Claw.hlsli" />
+    <None Include="Renderer\Shaders\Materials\M_Simple_VFX.hlsli" />
+    <None Include="Renderer\Shaders\Materials\M_Water_GerstnerFlipbook.hlsli" />
+    <None Include="Renderer\Shaders\Materials\M_projectile_Cone.hlsli" />
+    <None Include="Renderer\Shaders\Materials\Material.hlsli" />
+    <None Include="Renderer\Shaders\Materials\MaterialParameters.hlsli" />
+    <None Include="Renderer\Shaders\Materials\Slide.hlsli" />
+    <None Include="Renderer\Shaders\Materials\SolidColor.hlsli" />
+    <None Include="Renderer\Shaders\Materials\TestMaterial.hlsli" />
+    <None Include="Renderer\Shaders\Materials\Textured.hlsli" />
+    <None Include="Renderer\Shaders\Materials\UI_Ball.hlsli" />
+    <None Include="Renderer\Shaders\Particles\ParticleCommon.hlsli" />
+    <None Include="Renderer\Shaders\PostProcessing\Tonemap.hlsli" />
+    <None Include="Renderer\Shaders\ShaderUtils\DitherUtils.hlsli" />
+    <None Include="Renderer\Shaders\ShaderUtils\GBuffer.hlsli" />
+    <None Include="Renderer\Shaders\ShaderUtils\Samplers.hlsli" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets">
+  </ImportGroup>
+</Project>

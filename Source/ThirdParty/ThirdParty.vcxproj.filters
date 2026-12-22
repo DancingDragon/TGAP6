@@ -1,0 +1,342 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="Box3D">
+      <UniqueIdentifier>{C534E80C-3149-10BE-FACA-B31D669E0CEF}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="CommandLineParser">
+      <UniqueIdentifier>{3913C4C3-A529-C259-EEA0-4D7B5AF692E1}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="DDSLoader">
+      <UniqueIdentifier>{97642053-03CF-D4C9-4C0D-866FB8B6B21E}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Fmod">
+      <UniqueIdentifier>{6B50857C-5787-860D-0074-6C10EC89020F}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ImGui">
+      <UniqueIdentifier>{C0FF640D-2C14-8DBE-F595-301E616989EF}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="NoclipDeveloperConsole">
+      <UniqueIdentifier>{A3C7A0BC-8FC1-C90E-782E-601F64C72F7B}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="TGAFBX">
+      <UniqueIdentifier>{A1FCF9D0-8D9E-24A7-7659-38FB629AABF7}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="nlohmann">
+      <UniqueIdentifier>{E0661284-CC33-6D8F-F54C-5B37E178A21D}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="nlohmann\nlohmann">
+      <UniqueIdentifier>{EAFE9B62-5615-9AF8-9F8C-251A0BE26A80}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="nlohmann\nlohmann\detail">
+      <UniqueIdentifier>{6CCB385E-58F0-87DE-813B-6D6E6DBF86FC}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="nlohmann\nlohmann\detail\conversions">
+      <UniqueIdentifier>{34B2C9FF-2099-8BF7-C9E9-F114B5AF045E}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="nlohmann\nlohmann\detail\input">
+      <UniqueIdentifier>{8B6C4385-7792-0DEC-60D8-92B74C9D32B8}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="nlohmann\nlohmann\detail\iterators">
+      <UniqueIdentifier>{D852A14D-C48E-A4B7-2DA1-BCAE19FC4CD2}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="nlohmann\nlohmann\detail\meta">
+      <UniqueIdentifier>{E2D0EC87-4EE9-D3B1-1796-634B836D684B}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="nlohmann\nlohmann\detail\meta\call_std">
+      <UniqueIdentifier>{57918F47-43E3-6637-2C02-A44718F37F20}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="nlohmann\nlohmann\detail\output">
+      <UniqueIdentifier>{0CBA303C-789D-3F7C-81A0-6DB8ED0206CD}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="nlohmann\nlohmann\thirdparty">
+      <UniqueIdentifier>{A4A506A4-9060-F64F-3918-6F9A25B240E0}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="nlohmann\nlohmann\thirdparty\hedley">
+      <UniqueIdentifier>{AE678D05-1A21-F8AF-A380-128A0F39AE1F}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="stb">
+      <UniqueIdentifier>{6EAB880B-DAB4-887C-6330-9F7CCF38947C}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="Box3D\base.h">
+      <Filter>Box3D</Filter>
+    </ClInclude>
+    <ClInclude Include="Box3D\box3d.h">
+      <Filter>Box3D</Filter>
+    </ClInclude>
+    <ClInclude Include="Box3D\collision.h">
+      <Filter>Box3D</Filter>
+    </ClInclude>
+    <ClInclude Include="Box3D\config.h">
+      <Filter>Box3D</Filter>
+    </ClInclude>
+    <ClInclude Include="Box3D\constants.h">
+      <Filter>Box3D</Filter>
+    </ClInclude>
+    <ClInclude Include="Box3D\id.h">
+      <Filter>Box3D</Filter>
+    </ClInclude>
+    <ClInclude Include="Box3D\math_functions.h">
+      <Filter>Box3D</Filter>
+    </ClInclude>
+    <ClInclude Include="Box3D\types.h">
+      <Filter>Box3D</Filter>
+    </ClInclude>
+    <ClInclude Include="CommandLineParser\CommandLineParser.h">
+      <Filter>CommandLineParser</Filter>
+    </ClInclude>
+    <ClInclude Include="DDSLoader\DDSTextureLoader11.h">
+      <Filter>DDSLoader</Filter>
+    </ClInclude>
+    <ClInclude Include="Fmod\SoundEngine.h">
+      <Filter>Fmod</Filter>
+    </ClInclude>
+    <ClInclude Include="Fmod\SoundEngineStructs.h">
+      <Filter>Fmod</Filter>
+    </ClInclude>
+    <ClInclude Include="Fmod\fmod.h">
+      <Filter>Fmod</Filter>
+    </ClInclude>
+    <ClInclude Include="Fmod\fmod_codec.h">
+      <Filter>Fmod</Filter>
+    </ClInclude>
+    <ClInclude Include="Fmod\fmod_common.h">
+      <Filter>Fmod</Filter>
+    </ClInclude>
+    <ClInclude Include="Fmod\fmod_dsp.h">
+      <Filter>Fmod</Filter>
+    </ClInclude>
+    <ClInclude Include="Fmod\fmod_dsp_effects.h">
+      <Filter>Fmod</Filter>
+    </ClInclude>
+    <ClInclude Include="Fmod\fmod_errors.h">
+      <Filter>Fmod</Filter>
+    </ClInclude>
+    <ClInclude Include="Fmod\fmod_output.h">
+      <Filter>Fmod</Filter>
+    </ClInclude>
+    <ClInclude Include="ImGui\imconfig.h">
+      <Filter>ImGui</Filter>
+    </ClInclude>
+    <ClInclude Include="ImGui\imgui.h">
+      <Filter>ImGui</Filter>
+    </ClInclude>
+    <ClInclude Include="ImGui\imgui_impl_dx11.h">
+      <Filter>ImGui</Filter>
+    </ClInclude>
+    <ClInclude Include="ImGui\imgui_impl_win32.h">
+      <Filter>ImGui</Filter>
+    </ClInclude>
+    <ClInclude Include="ImGui\imgui_internal.h">
+      <Filter>ImGui</Filter>
+    </ClInclude>
+    <ClInclude Include="ImGui\imstb_rectpack.h">
+      <Filter>ImGui</Filter>
+    </ClInclude>
+    <ClInclude Include="ImGui\imstb_textedit.h">
+      <Filter>ImGui</Filter>
+    </ClInclude>
+    <ClInclude Include="ImGui\imstb_truetype.h">
+      <Filter>ImGui</Filter>
+    </ClInclude>
+    <ClInclude Include="NoclipDeveloperConsole\noclip.h">
+      <Filter>NoclipDeveloperConsole</Filter>
+    </ClInclude>
+    <ClInclude Include="TGAFBX\Importer.h">
+      <Filter>TGAFBX</Filter>
+    </ClInclude>
+    <ClInclude Include="TGAFBX\TGAFbx.h">
+      <Filter>TGAFBX</Filter>
+    </ClInclude>
+    <ClInclude Include="TGAFBX\TgaFbxStructs.h">
+      <Filter>TGAFBX</Filter>
+    </ClInclude>
+    <ClInclude Include="TGAFBX\Version.h">
+      <Filter>TGAFBX</Filter>
+    </ClInclude>
+    <ClInclude Include="nlohmann\nlohmann\adl_serializer.hpp">
+      <Filter>nlohmann\nlohmann</Filter>
+    </ClInclude>
+    <ClInclude Include="nlohmann\nlohmann\byte_container_with_subtype.hpp">
+      <Filter>nlohmann\nlohmann</Filter>
+    </ClInclude>
+    <ClInclude Include="nlohmann\nlohmann\detail\abi_macros.hpp">
+      <Filter>nlohmann\nlohmann\detail</Filter>
+    </ClInclude>
+    <ClInclude Include="nlohmann\nlohmann\detail\conversions\from_json.hpp">
+      <Filter>nlohmann\nlohmann\detail\conversions</Filter>
+    </ClInclude>
+    <ClInclude Include="nlohmann\nlohmann\detail\conversions\to_chars.hpp">
+      <Filter>nlohmann\nlohmann\detail\conversions</Filter>
+    </ClInclude>
+    <ClInclude Include="nlohmann\nlohmann\detail\conversions\to_json.hpp">
+      <Filter>nlohmann\nlohmann\detail\conversions</Filter>
+    </ClInclude>
+    <ClInclude Include="nlohmann\nlohmann\detail\exceptions.hpp">
+      <Filter>nlohmann\nlohmann\detail</Filter>
+    </ClInclude>
+    <ClInclude Include="nlohmann\nlohmann\detail\hash.hpp">
+      <Filter>nlohmann\nlohmann\detail</Filter>
+    </ClInclude>
+    <ClInclude Include="nlohmann\nlohmann\detail\input\binary_reader.hpp">
+      <Filter>nlohmann\nlohmann\detail\input</Filter>
+    </ClInclude>
+    <ClInclude Include="nlohmann\nlohmann\detail\input\input_adapters.hpp">
+      <Filter>nlohmann\nlohmann\detail\input</Filter>
+    </ClInclude>
+    <ClInclude Include="nlohmann\nlohmann\detail\input\json_sax.hpp">
+      <Filter>nlohmann\nlohmann\detail\input</Filter>
+    </ClInclude>
+    <ClInclude Include="nlohmann\nlohmann\detail\input\lexer.hpp">
+      <Filter>nlohmann\nlohmann\detail\input</Filter>
+    </ClInclude>
+    <ClInclude Include="nlohmann\nlohmann\detail\input\number_parse.hpp">
+      <Filter>nlohmann\nlohmann\detail\input</Filter>
+    </ClInclude>
+    <ClInclude Include="nlohmann\nlohmann\detail\input\parser.hpp">
+      <Filter>nlohmann\nlohmann\detail\input</Filter>
+    </ClInclude>
+    <ClInclude Include="nlohmann\nlohmann\detail\input\position_t.hpp">
+      <Filter>nlohmann\nlohmann\detail\input</Filter>
+    </ClInclude>
+    <ClInclude Include="nlohmann\nlohmann\detail\input\string_scan.hpp">
+      <Filter>nlohmann\nlohmann\detail\input</Filter>
+    </ClInclude>
+    <ClInclude Include="nlohmann\nlohmann\detail\iterators\internal_iterator.hpp">
+      <Filter>nlohmann\nlohmann\detail\iterators</Filter>
+    </ClInclude>
+    <ClInclude Include="nlohmann\nlohmann\detail\iterators\iter_impl.hpp">
+      <Filter>nlohmann\nlohmann\detail\iterators</Filter>
+    </ClInclude>
+    <ClInclude Include="nlohmann\nlohmann\detail\iterators\iteration_proxy.hpp">
+      <Filter>nlohmann\nlohmann\detail\iterators</Filter>
+    </ClInclude>
+    <ClInclude Include="nlohmann\nlohmann\detail\iterators\iterator_traits.hpp">
+      <Filter>nlohmann\nlohmann\detail\iterators</Filter>
+    </ClInclude>
+    <ClInclude Include="nlohmann\nlohmann\detail\iterators\json_reverse_iterator.hpp">
+      <Filter>nlohmann\nlohmann\detail\iterators</Filter>
+    </ClInclude>
+    <ClInclude Include="nlohmann\nlohmann\detail\iterators\primitive_iterator.hpp">
+      <Filter>nlohmann\nlohmann\detail\iterators</Filter>
+    </ClInclude>
+    <ClInclude Include="nlohmann\nlohmann\detail\json_custom_base_class.hpp">
+      <Filter>nlohmann\nlohmann\detail</Filter>
+    </ClInclude>
+    <ClInclude Include="nlohmann\nlohmann\detail\json_pointer.hpp">
+      <Filter>nlohmann\nlohmann\detail</Filter>
+    </ClInclude>
+    <ClInclude Include="nlohmann\nlohmann\detail\json_ref.hpp">
+      <Filter>nlohmann\nlohmann\detail</Filter>
+    </ClInclude>
+    <ClInclude Include="nlohmann\nlohmann\detail\macro_scope.hpp">
+      <Filter>nlohmann\nlohmann\detail</Filter>
+    </ClInclude>
+    <ClInclude Include="nlohmann\nlohmann\detail\macro_unscope.hpp">
+      <Filter>nlohmann\nlohmann\detail</Filter>
+    </ClInclude>
+    <ClInclude Include="nlohmann\nlohmann\detail\meta\call_std\begin.hpp">
+      <Filter>nlohmann\nlohmann\detail\meta\call_std</Filter>
+    </ClInclude>
+    <ClInclude Include="nlohmann\nlohmann\detail\meta\call_std\end.hpp">
+      <Filter>nlohmann\nlohmann\detail\meta\call_std</Filter>
+    </ClInclude>
+    <ClInclude Include="nlohmann\nlohmann\detail\meta\cpp_future.hpp">
+      <Filter>nlohmann\nlohmann\detail\meta</Filter>
+    </ClInclude>
+    <ClInclude Include="nlohmann\nlohmann\detail\meta\detected.hpp">
+      <Filter>nlohmann\nlohmann\detail\meta</Filter>
+    </ClInclude>
+    <ClInclude Include="nlohmann\nlohmann\detail\meta\identity_tag.hpp">
+      <Filter>nlohmann\nlohmann\detail\meta</Filter>
+    </ClInclude>
+    <ClInclude Include="nlohmann\nlohmann\detail\meta\is_sax.hpp">
+      <Filter>nlohmann\nlohmann\detail\meta</Filter>
+    </ClInclude>
+    <ClInclude Include="nlohmann\nlohmann\detail\meta\logic.hpp">
+      <Filter>nlohmann\nlohmann\detail\meta</Filter>
+    </ClInclude>
+    <ClInclude Include="nlohmann\nlohmann\detail\meta\std_fs.hpp">
+      <Filter>nlohmann\nlohmann\detail\meta</Filter>
+    </ClInclude>
+    <ClInclude Include="nlohmann\nlohmann\detail\meta\type_traits.hpp">
+      <Filter>nlohmann\nlohmann\detail\meta</Filter>
+    </ClInclude>
+    <ClInclude Include="nlohmann\nlohmann\detail\meta\void_t.hpp">
+      <Filter>nlohmann\nlohmann\detail\meta</Filter>
+    </ClInclude>
+    <ClInclude Include="nlohmann\nlohmann\detail\output\binary_writer.hpp">
+      <Filter>nlohmann\nlohmann\detail\output</Filter>
+    </ClInclude>
+    <ClInclude Include="nlohmann\nlohmann\detail\output\output_adapters.hpp">
+      <Filter>nlohmann\nlohmann\detail\output</Filter>
+    </ClInclude>
+    <ClInclude Include="nlohmann\nlohmann\detail\output\serializer.hpp">
+      <Filter>nlohmann\nlohmann\detail\output</Filter>
+    </ClInclude>
+    <ClInclude Include="nlohmann\nlohmann\detail\string_concat.hpp">
+      <Filter>nlohmann\nlohmann\detail</Filter>
+    </ClInclude>
+    <ClInclude Include="nlohmann\nlohmann\detail\string_escape.hpp">
+      <Filter>nlohmann\nlohmann\detail</Filter>
+    </ClInclude>
+    <ClInclude Include="nlohmann\nlohmann\detail\string_utils.hpp">
+      <Filter>nlohmann\nlohmann\detail</Filter>
+    </ClInclude>
+    <ClInclude Include="nlohmann\nlohmann\detail\value_t.hpp">
+      <Filter>nlohmann\nlohmann\detail</Filter>
+    </ClInclude>
+    <ClInclude Include="nlohmann\nlohmann\json.hpp">
+      <Filter>nlohmann\nlohmann</Filter>
+    </ClInclude>
+    <ClInclude Include="nlohmann\nlohmann\json_fwd.hpp">
+      <Filter>nlohmann\nlohmann</Filter>
+    </ClInclude>
+    <ClInclude Include="nlohmann\nlohmann\ordered_map.hpp">
+      <Filter>nlohmann\nlohmann</Filter>
+    </ClInclude>
+    <ClInclude Include="nlohmann\nlohmann\thirdparty\hedley\hedley.hpp">
+      <Filter>nlohmann\nlohmann\thirdparty\hedley</Filter>
+    </ClInclude>
+    <ClInclude Include="nlohmann\nlohmann\thirdparty\hedley\hedley_undef.hpp">
+      <Filter>nlohmann\nlohmann\thirdparty\hedley</Filter>
+    </ClInclude>
+    <ClInclude Include="stb\stb_image.h">
+      <Filter>stb</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="CommandLineParser\CommandLineParser.cpp">
+      <Filter>CommandLineParser</Filter>
+    </ClCompile>
+    <ClCompile Include="DDSLoader\DDSTextureLoader11.cpp">
+      <Filter>DDSLoader</Filter>
+    </ClCompile>
+    <ClCompile Include="ImGui\imgui.cpp">
+      <Filter>ImGui</Filter>
+    </ClCompile>
+    <ClCompile Include="ImGui\imgui_demo.cpp">
+      <Filter>ImGui</Filter>
+    </ClCompile>
+    <ClCompile Include="ImGui\imgui_draw.cpp">
+      <Filter>ImGui</Filter>
+    </ClCompile>
+    <ClCompile Include="ImGui\imgui_impl_dx11.cpp">
+      <Filter>ImGui</Filter>
+    </ClCompile>
+    <ClCompile Include="ImGui\imgui_impl_win32.cpp">
+      <Filter>ImGui</Filter>
+    </ClCompile>
+    <ClCompile Include="ImGui\imgui_tables.cpp">
+      <Filter>ImGui</Filter>
+    </ClCompile>
+    <ClCompile Include="ImGui\imgui_widgets.cpp">
+      <Filter>ImGui</Filter>
+    </ClCompile>
+    <ClCompile Include="stb\stb_image.cpp">
+      <Filter>stb</Filter>
+    </ClCompile>
+  </ItemGroup>
+</Project>

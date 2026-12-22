@@ -1,0 +1,175 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="AI">
+      <UniqueIdentifier>{EF725900-DBFE-870B-44AD-880B3058880B}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="AI\Behaviour Tree">
+      <UniqueIdentifier>{53681087-BF7E-0E1D-08F6-993E744BDFA4}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="AI\Controller">
+      <UniqueIdentifier>{226BEF0D-8E2B-6B44-5766-B4C1C3E5AF20}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Components">
+      <UniqueIdentifier>{6B7DD516-5735-1764-C03C-F0BFAC13B254}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Components\Actor">
+      <UniqueIdentifier>{B39549F1-9F8E-6843-C8C0-4DC8B418484F}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Components\Actor\Enemy">
+      <UniqueIdentifier>{20EE1EEF-0CE8-4741-F554-DE51E1EDADAD}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Components\Actor\Enemy\EnemiesController">
+      <UniqueIdentifier>{D96F2ECF-C5EC-2112-EE69-2226DA45BEA5}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Components\Actor\Player">
+      <UniqueIdentifier>{6F3F7FEC-DB76-C783-E480-2BA75037EE7C}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Components\Manager">
+      <UniqueIdentifier>{95F4A100-81D8-6256-EA38-5DA9D63B4DD8}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="AI\Behaviour Tree\BehaviourTree.h">
+      <Filter>AI\Behaviour Tree</Filter>
+    </ClInclude>
+    <ClInclude Include="AI\Behaviour Tree\BehaviourTreeBaseNodes.h">
+      <Filter>AI\Behaviour Tree</Filter>
+    </ClInclude>
+    <ClInclude Include="AI\Controller\Controller.h">
+      <Filter>AI\Controller</Filter>
+    </ClInclude>
+    <ClInclude Include="AI\Controller\ControllerUtils.h">
+      <Filter>AI\Controller</Filter>
+    </ClInclude>
+    <ClInclude Include="AI\Controller\PathFollowingController.h">
+      <Filter>AI\Controller</Filter>
+    </ClInclude>
+    <ClInclude Include="AI\Controller\SeparationController.h">
+      <Filter>AI\Controller</Filter>
+    </ClInclude>
+    <ClInclude Include="Components\Actor\BaseStats.h">
+      <Filter>Components\Actor</Filter>
+    </ClInclude>
+    <ClInclude Include="Components\Actor\Enemy\EnemiesController\BaseEnemyController.h">
+      <Filter>Components\Actor\Enemy\EnemiesController</Filter>
+    </ClInclude>
+    <ClInclude Include="Components\Actor\Enemy\EnemiesController\EnemyCrabController.h">
+      <Filter>Components\Actor\Enemy\EnemiesController</Filter>
+    </ClInclude>
+    <ClInclude Include="Components\Actor\Enemy\EnemiesController\EnemyCultistController.h">
+      <Filter>Components\Actor\Enemy\EnemiesController</Filter>
+    </ClInclude>
+    <ClInclude Include="Components\Actor\Enemy\EnemiesController\EnemyMutateController.h">
+      <Filter>Components\Actor\Enemy\EnemiesController</Filter>
+    </ClInclude>
+    <ClInclude Include="Components\Actor\Enemy\EnemyStats.h">
+      <Filter>Components\Actor\Enemy</Filter>
+    </ClInclude>
+    <ClInclude Include="Components\Actor\Enemy\LootTable.h">
+      <Filter>Components\Actor\Enemy</Filter>
+    </ClInclude>
+    <ClInclude Include="Components\Actor\NavmeshActor.h">
+      <Filter>Components\Actor</Filter>
+    </ClInclude>
+    <ClInclude Include="Components\Actor\Player\PlayerController.h">
+      <Filter>Components\Actor\Player</Filter>
+    </ClInclude>
+    <ClInclude Include="Components\Actor\Player\PlayerStats.h">
+      <Filter>Components\Actor\Player</Filter>
+    </ClInclude>
+    <ClInclude Include="Components\HurtBox.h">
+      <Filter>Components</Filter>
+    </ClInclude>
+    <ClInclude Include="Components\Manager\EnemyManager.h">
+      <Filter>Components\Manager</Filter>
+    </ClInclude>
+    <ClInclude Include="Components\PickUp.h">
+      <Filter>Components</Filter>
+    </ClInclude>
+    <ClInclude Include="Components\Spinning.h">
+      <Filter>Components</Filter>
+    </ClInclude>
+    <ClInclude Include="Components\Trigger.h">
+      <Filter>Components</Filter>
+    </ClInclude>
+    <ClInclude Include="Defines.h" />
+    <ClInclude Include="Events.h" />
+    <ClInclude Include="FreeCameraController.h" />
+    <ClInclude Include="Game.h" />
+    <ClInclude Include="PlayerCamera.h" />
+    <ClInclude Include="resource.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="AI\Behaviour Tree\BehaviourTree.cpp">
+      <Filter>AI\Behaviour Tree</Filter>
+    </ClCompile>
+    <ClCompile Include="AI\Behaviour Tree\BehaviourTreeBaseNodes.cpp">
+      <Filter>AI\Behaviour Tree</Filter>
+    </ClCompile>
+    <ClCompile Include="AI\Controller\ControllerUtils.cpp">
+      <Filter>AI\Controller</Filter>
+    </ClCompile>
+    <ClCompile Include="AI\Controller\PathFollowingController.cpp">
+      <Filter>AI\Controller</Filter>
+    </ClCompile>
+    <ClCompile Include="AI\Controller\SeparationController.cpp">
+      <Filter>AI\Controller</Filter>
+    </ClCompile>
+    <ClCompile Include="Components\Actor\BaseStats.cpp">
+      <Filter>Components\Actor</Filter>
+    </ClCompile>
+    <ClCompile Include="Components\Actor\Enemy\EnemiesController\BaseEnemyController.cpp">
+      <Filter>Components\Actor\Enemy\EnemiesController</Filter>
+    </ClCompile>
+    <ClCompile Include="Components\Actor\Enemy\EnemiesController\EnemyCrabController.cpp">
+      <Filter>Components\Actor\Enemy\EnemiesController</Filter>
+    </ClCompile>
+    <ClCompile Include="Components\Actor\Enemy\EnemiesController\EnemyCultistController.cpp">
+      <Filter>Components\Actor\Enemy\EnemiesController</Filter>
+    </ClCompile>
+    <ClCompile Include="Components\Actor\Enemy\EnemiesController\EnemyMutateController.cpp">
+      <Filter>Components\Actor\Enemy\EnemiesController</Filter>
+    </ClCompile>
+    <ClCompile Include="Components\Actor\Enemy\EnemyStats.cpp">
+      <Filter>Components\Actor\Enemy</Filter>
+    </ClCompile>
+    <ClCompile Include="Components\Actor\Enemy\LootTable.cpp">
+      <Filter>Components\Actor\Enemy</Filter>
+    </ClCompile>
+    <ClCompile Include="Components\Actor\NavmeshActor.cpp">
+      <Filter>Components\Actor</Filter>
+    </ClCompile>
+    <ClCompile Include="Components\Actor\Player\PlayerController.cpp">
+      <Filter>Components\Actor\Player</Filter>
+    </ClCompile>
+    <ClCompile Include="Components\Actor\Player\PlayerStats.cpp">
+      <Filter>Components\Actor\Player</Filter>
+    </ClCompile>
+    <ClCompile Include="Components\HurtBox.cpp">
+      <Filter>Components</Filter>
+    </ClCompile>
+    <ClCompile Include="Components\Manager\EnemyManager.cpp">
+      <Filter>Components\Manager</Filter>
+    </ClCompile>
+    <ClCompile Include="Components\PickUp.cpp">
+      <Filter>Components</Filter>
+    </ClCompile>
+    <ClCompile Include="Components\Spinning.cpp">
+      <Filter>Components</Filter>
+    </ClCompile>
+    <ClCompile Include="Components\Trigger.cpp">
+      <Filter>Components</Filter>
+    </ClCompile>
+    <ClCompile Include="FreeCameraController.cpp" />
+    <ClCompile Include="Game.cpp" />
+    <ClCompile Include="Main.cpp" />
+    <ClCompile Include="PlayerCamera.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="icon.ico" />
+  </ItemGroup>
+  <ItemGroup>
+    <ResourceCompile Include="Game.rc" />
+  </ItemGroup>
+</Project>

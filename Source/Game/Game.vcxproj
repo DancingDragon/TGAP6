@@ -1,0 +1,218 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="FastDebug|x64">
+      <Configuration>FastDebug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{7FA9857C-6BE0-860D-14CD-6C1000E3020F}</ProjectGuid>
+    <IgnoreWarnCompileDuplicatedFilename>true</IgnoreWarnCompileDuplicatedFilename>
+    <Keyword>Win32Proj</Keyword>
+    <RootNamespace>Game</RootNamespace>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <CharacterSet>Unicode</CharacterSet>
+    <PlatformToolset>v145</PlatformToolset>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='FastDebug|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <CharacterSet>Unicode</CharacterSet>
+    <PlatformToolset>v145</PlatformToolset>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <CharacterSet>Unicode</CharacterSet>
+    <PlatformToolset>v145</PlatformToolset>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings">
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='FastDebug|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <LinkIncremental>true</LinkIncremental>
+    <OutDir>$(ProjectDir)..\..\Bin\</OutDir>
+    <IntDir>$(ProjectDir)..\..\Intermediate\Debug\Game\</IntDir>
+    <TargetName>Game_Debug</TargetName>
+    <TargetExt>.exe</TargetExt>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='FastDebug|x64'">
+    <LinkIncremental>true</LinkIncremental>
+    <OutDir>$(ProjectDir)..\..\Bin\</OutDir>
+    <IntDir>$(ProjectDir)..\..\Intermediate\FastDebug\Game\</IntDir>
+    <TargetName>Game_FastDebug</TargetName>
+    <TargetExt>.exe</TargetExt>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <LinkIncremental>true</LinkIncremental>
+    <OutDir>$(ProjectDir)..\..\Bin\</OutDir>
+    <IntDir>$(ProjectDir)..\..\Intermediate\Release\Game\</IntDir>
+    <TargetName>Game_Release</TargetName>
+    <TargetExt>.exe</TargetExt>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <ClCompile>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <WarningLevel>Level4</WarningLevel>
+      <PreprocessorDefinitions>_ANYDEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>.;..\Engine;..\CommonUtilities;..\ThirdParty\nlohmann;..;..\..\Intermediate\INTERNAL_Shaders;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <Optimization>Disabled</Optimization>
+      <RuntimeLibrary>MultiThreadedDebugDLL</RuntimeLibrary>
+      <LanguageStandard>stdcpp20</LanguageStandard>
+      <ExternalWarningLevel>Level3</ExternalWarningLevel>
+    </ClCompile>
+    <ResourceCompile>
+      <PreprocessorDefinitions>_ANYDEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>.;..\Engine;..\CommonUtilities;..\ThirdParty\nlohmann;..;..\..\Intermediate\INTERNAL_Shaders;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ResourceCompile>
+    <Link>
+      <SubSystem>Console</SubSystem>
+      <AdditionalDependencies>dxgi.lib;dxguid.lib;d3d11.lib;d3dcompiler.lib;..\..\Dependencies\TGAFbx_Debug.lib;..\..\Dependencies\box3dd.lib;..\..\Dependencies\Debug\SoundEngine-FMod.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <EntryPointSymbol>mainCRTStartup</EntryPointSymbol>
+    </Link>
+    <ProjectReference>
+    </ProjectReference>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='FastDebug|x64'">
+    <ClCompile>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <WarningLevel>Level4</WarningLevel>
+      <PreprocessorDefinitions>_FASTDEBUG;_ANYDEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>.;..\Engine;..\CommonUtilities;..\ThirdParty\nlohmann;..;..\..\Intermediate\INTERNAL_Shaders;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <Optimization>Disabled</Optimization>
+      <RuntimeLibrary>MultiThreadedDLL</RuntimeLibrary>
+      <LanguageStandard>stdcpp20</LanguageStandard>
+      <ExternalWarningLevel>Level3</ExternalWarningLevel>
+    </ClCompile>
+    <ResourceCompile>
+      <PreprocessorDefinitions>_FASTDEBUG;_ANYDEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>.;..\Engine;..\CommonUtilities;..\ThirdParty\nlohmann;..;..\..\Intermediate\INTERNAL_Shaders;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ResourceCompile>
+    <Link>
+      <SubSystem>Console</SubSystem>
+      <AdditionalDependencies>dxgi.lib;dxguid.lib;d3d11.lib;d3dcompiler.lib;..\..\Dependencies\TGAFbx_Release.lib;..\..\Dependencies\box3d.lib;..\..\Dependencies\Release\SoundEngine-FMod.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <EntryPointSymbol>mainCRTStartup</EntryPointSymbol>
+    </Link>
+    <ProjectReference>
+    </ProjectReference>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <ClCompile>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <WarningLevel>Level4</WarningLevel>
+      <AdditionalIncludeDirectories>.;..\Engine;..\CommonUtilities;..\ThirdParty\nlohmann;..;..\..\Intermediate\INTERNAL_Shaders;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <Optimization>Disabled</Optimization>
+      <RuntimeLibrary>MultiThreadedDLL</RuntimeLibrary>
+      <LanguageStandard>stdcpp20</LanguageStandard>
+      <ExternalWarningLevel>Level3</ExternalWarningLevel>
+    </ClCompile>
+    <ResourceCompile>
+      <AdditionalIncludeDirectories>.;..\Engine;..\CommonUtilities;..\ThirdParty\nlohmann;..;..\..\Intermediate\INTERNAL_Shaders;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ResourceCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <AdditionalDependencies>dxgi.lib;dxguid.lib;d3d11.lib;d3dcompiler.lib;..\..\Dependencies\TGAFbx_Release.lib;..\..\Dependencies\box3d.lib;..\..\Dependencies\Release\SoundEngine-FMod.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <EntryPointSymbol>mainCRTStartup</EntryPointSymbol>
+    </Link>
+    <ProjectReference>
+    </ProjectReference>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClInclude Include="AI\Behaviour Tree\BehaviourTree.h" />
+    <ClInclude Include="AI\Behaviour Tree\BehaviourTreeBaseNodes.h" />
+    <ClInclude Include="AI\Controller\Controller.h" />
+    <ClInclude Include="AI\Controller\ControllerUtils.h" />
+    <ClInclude Include="AI\Controller\PathFollowingController.h" />
+    <ClInclude Include="AI\Controller\SeparationController.h" />
+    <ClInclude Include="Components\Actor\BaseStats.h" />
+    <ClInclude Include="Components\Actor\Enemy\EnemiesController\BaseEnemyController.h" />
+    <ClInclude Include="Components\Actor\Enemy\EnemiesController\EnemyCrabController.h" />
+    <ClInclude Include="Components\Actor\Enemy\EnemiesController\EnemyCultistController.h" />
+    <ClInclude Include="Components\Actor\Enemy\EnemiesController\EnemyMutateController.h" />
+    <ClInclude Include="Components\Actor\Enemy\EnemyStats.h" />
+    <ClInclude Include="Components\Actor\Enemy\LootTable.h" />
+    <ClInclude Include="Components\Actor\NavmeshActor.h" />
+    <ClInclude Include="Components\Actor\Player\PlayerController.h" />
+    <ClInclude Include="Components\Actor\Player\PlayerStats.h" />
+    <ClInclude Include="Components\HurtBox.h" />
+    <ClInclude Include="Components\Manager\EnemyManager.h" />
+    <ClInclude Include="Components\PickUp.h" />
+    <ClInclude Include="Components\Spinning.h" />
+    <ClInclude Include="Components\Trigger.h" />
+    <ClInclude Include="Defines.h" />
+    <ClInclude Include="Events.h" />
+    <ClInclude Include="FreeCameraController.h" />
+    <ClInclude Include="Game.h" />
+    <ClInclude Include="PlayerCamera.h" />
+    <ClInclude Include="resource.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="AI\Behaviour Tree\BehaviourTree.cpp" />
+    <ClCompile Include="AI\Behaviour Tree\BehaviourTreeBaseNodes.cpp" />
+    <ClCompile Include="AI\Controller\ControllerUtils.cpp" />
+    <ClCompile Include="AI\Controller\PathFollowingController.cpp" />
+    <ClCompile Include="AI\Controller\SeparationController.cpp" />
+    <ClCompile Include="Components\Actor\BaseStats.cpp" />
+    <ClCompile Include="Components\Actor\Enemy\EnemiesController\BaseEnemyController.cpp" />
+    <ClCompile Include="Components\Actor\Enemy\EnemiesController\EnemyCrabController.cpp" />
+    <ClCompile Include="Components\Actor\Enemy\EnemiesController\EnemyCultistController.cpp" />
+    <ClCompile Include="Components\Actor\Enemy\EnemiesController\EnemyMutateController.cpp" />
+    <ClCompile Include="Components\Actor\Enemy\EnemyStats.cpp" />
+    <ClCompile Include="Components\Actor\Enemy\LootTable.cpp" />
+    <ClCompile Include="Components\Actor\NavmeshActor.cpp" />
+    <ClCompile Include="Components\Actor\Player\PlayerController.cpp" />
+    <ClCompile Include="Components\Actor\Player\PlayerStats.cpp" />
+    <ClCompile Include="Components\HurtBox.cpp" />
+    <ClCompile Include="Components\Manager\EnemyManager.cpp" />
+    <ClCompile Include="Components\PickUp.cpp" />
+    <ClCompile Include="Components\Spinning.cpp" />
+    <ClCompile Include="Components\Trigger.cpp" />
+    <ClCompile Include="FreeCameraController.cpp" />
+    <ClCompile Include="Game.cpp" />
+    <ClCompile Include="Main.cpp" />
+    <ClCompile Include="PlayerCamera.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="icon.ico" />
+  </ItemGroup>
+  <ItemGroup>
+    <ResourceCompile Include="Game.rc" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\CommonUtilities\CommonUtilities.vcxproj">
+      <Project>{AA29E689-16B5-534E-1FC6-D6428BD0AF4E}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\Engine\Engine.vcxproj">
+      <Project>{DBC7D3B0-C769-FE86-B024-12DB9C6585D7}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\ThirdParty\ThirdParty.vcxproj">
+      <Project>{107145F9-FC28-8746-6530-60A251072237}</Project>
+    </ProjectReference>
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets">
+  </ImportGroup>
+</Project>

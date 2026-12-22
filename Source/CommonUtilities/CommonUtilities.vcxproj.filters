@@ -1,0 +1,97 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="FileWatcher">
+      <UniqueIdentifier>{D3BD4B79-3F73-C46E-C867-BE45341CBB72}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Trie">
+      <UniqueIdentifier>{39128D7C-2549-8E0D-CE35-7410BA4B0A0F}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="AABB3D.hpp" />
+    <ClInclude Include="Color.h" />
+    <ClInclude Include="CommonUtilities.h" />
+    <ClInclude Include="CommonUtilities.pch.h" />
+    <ClInclude Include="Curve.hpp" />
+    <ClInclude Include="DynamicBitset.h" />
+    <ClInclude Include="EnumHelper.h" />
+    <ClInclude Include="FileWatcher\FileWatcher.h">
+      <Filter>FileWatcher</Filter>
+    </ClInclude>
+    <ClInclude Include="FlatEnums.h" />
+    <ClInclude Include="Frustum.h" />
+    <ClInclude Include="GameTime.h" />
+    <ClInclude Include="Handle.h" />
+    <ClInclude Include="Heap.hpp" />
+    <ClInclude Include="IdPool.h" />
+    <ClInclude Include="Input.h" />
+    <ClInclude Include="InputHandler.h" />
+    <ClInclude Include="Intersection.hpp" />
+    <ClInclude Include="KeyCodes.h" />
+    <ClInclude Include="LineVolume.hpp" />
+    <ClInclude Include="Logger.h" />
+    <ClInclude Include="Mat4.h" />
+    <ClInclude Include="Math.hpp" />
+    <ClInclude Include="Matrix.hpp" />
+    <ClInclude Include="Matrix3x3.hpp" />
+    <ClInclude Include="Matrix4x4.hpp" />
+    <ClInclude Include="OBB3D.hpp" />
+    <ClInclude Include="PerfProf.h" />
+    <ClInclude Include="Plane.hpp" />
+    <ClInclude Include="PlaneVolume.hpp" />
+    <ClInclude Include="Quaternion.h" />
+    <ClInclude Include="RandomUtil.h" />
+    <ClInclude Include="Ray.hpp" />
+    <ClInclude Include="RayCasts.hpp" />
+    <ClInclude Include="Rectangle.h" />
+    <ClInclude Include="Simplex.hpp" />
+    <ClInclude Include="Span.hpp" />
+    <ClInclude Include="Sphere.hpp" />
+    <ClInclude Include="StringHelpers.h" />
+    <ClInclude Include="ThreadPool.h" />
+    <ClInclude Include="Timer.h" />
+    <ClInclude Include="Transform.h" />
+    <ClInclude Include="Transforms.h" />
+    <ClInclude Include="Trie\Trie.h">
+      <Filter>Trie</Filter>
+    </ClInclude>
+    <ClInclude Include="TypeID.hpp" />
+    <ClInclude Include="Vector.hpp" />
+    <ClInclude Include="Vector2.hpp" />
+    <ClInclude Include="Vector3.hpp" />
+    <ClInclude Include="Vector4.hpp" />
+    <ClInclude Include="VectorFormatters.hpp" />
+    <ClInclude Include="Window.h" />
+    <ClInclude Include="WindowsWindow.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="Color.cpp" />
+    <ClCompile Include="CommonUtilities.pch.cpp" />
+    <ClCompile Include="DynamicBitset.cpp" />
+    <ClCompile Include="FileWatcher\FileWatcher.cpp">
+      <Filter>FileWatcher</Filter>
+    </ClCompile>
+    <ClCompile Include="Frustum.cpp" />
+    <ClCompile Include="GameTime.cpp" />
+    <ClCompile Include="Handle.cpp" />
+    <ClCompile Include="IdPool.cpp" />
+    <ClCompile Include="Input.cpp" />
+    <ClCompile Include="InputHandler.cpp" />
+    <ClCompile Include="Logger.cpp" />
+    <ClCompile Include="Mat4.cpp" />
+    <ClCompile Include="PerfProf.cpp" />
+    <ClCompile Include="Quaternion.cpp" />
+    <ClCompile Include="RandomUtil.cpp" />
+    <ClCompile Include="StringHelpers.cpp" />
+    <ClCompile Include="ThreadPool.cpp" />
+    <ClCompile Include="Timer.cpp" />
+    <ClCompile Include="Transform.cpp" />
+    <ClCompile Include="Transforms.cpp" />
+    <ClCompile Include="Trie\Trie.cpp">
+      <Filter>Trie</Filter>
+    </ClCompile>
+    <ClCompile Include="Window.cpp" />
+    <ClCompile Include="WindowsWindow.cpp" />
+  </ItemGroup>
+</Project>

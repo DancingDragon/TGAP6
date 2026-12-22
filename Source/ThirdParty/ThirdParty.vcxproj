@@ -1,0 +1,222 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="FastDebug|x64">
+      <Configuration>FastDebug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{107145F9-FC28-8746-6530-60A251072237}</ProjectGuid>
+    <IgnoreWarnCompileDuplicatedFilename>true</IgnoreWarnCompileDuplicatedFilename>
+    <Keyword>Win32Proj</Keyword>
+    <RootNamespace>ThirdParty</RootNamespace>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <CharacterSet>Unicode</CharacterSet>
+    <PlatformToolset>v145</PlatformToolset>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='FastDebug|x64'" Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <CharacterSet>Unicode</CharacterSet>
+    <PlatformToolset>v145</PlatformToolset>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <CharacterSet>Unicode</CharacterSet>
+    <PlatformToolset>v145</PlatformToolset>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings">
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='FastDebug|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <OutDir>$(ProjectDir)..\..\Lib\</OutDir>
+    <IntDir>$(ProjectDir)..\..\Intermediate\Debug\ThirdParty\</IntDir>
+    <TargetName>ThirdParty_Debug</TargetName>
+    <TargetExt>.lib</TargetExt>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='FastDebug|x64'">
+    <OutDir>$(ProjectDir)..\..\Lib\</OutDir>
+    <IntDir>$(ProjectDir)..\..\Intermediate\FastDebug\ThirdParty\</IntDir>
+    <TargetName>ThirdParty_FastDebug</TargetName>
+    <TargetExt>.lib</TargetExt>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <OutDir>$(ProjectDir)..\..\Lib\</OutDir>
+    <IntDir>$(ProjectDir)..\..\Intermediate\Release\ThirdParty\</IntDir>
+    <TargetName>ThirdParty_Release</TargetName>
+    <TargetExt>.lib</TargetExt>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <ClCompile>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <WarningLevel>TurnOffAllWarnings</WarningLevel>
+      <PreprocessorDefinitions>_ANYDEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>..\Game;..\Engine;..\CommonUtilities;nlohmann;..;..\..\Intermediate\INTERNAL_Shaders;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <Optimization>Disabled</Optimization>
+      <RuntimeLibrary>MultiThreadedDebugDLL</RuntimeLibrary>
+      <LanguageStandard>stdcpp20</LanguageStandard>
+      <ExternalWarningLevel>Level3</ExternalWarningLevel>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+    </Link>
+    <ProjectReference>
+    </ProjectReference>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='FastDebug|x64'">
+    <ClCompile>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <WarningLevel>TurnOffAllWarnings</WarningLevel>
+      <PreprocessorDefinitions>_FASTDEBUG;_ANYDEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>..\Game;..\Engine;..\CommonUtilities;nlohmann;..;..\..\Intermediate\INTERNAL_Shaders;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <Optimization>Disabled</Optimization>
+      <RuntimeLibrary>MultiThreadedDLL</RuntimeLibrary>
+      <LanguageStandard>stdcpp20</LanguageStandard>
+      <ExternalWarningLevel>Level3</ExternalWarningLevel>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+    </Link>
+    <ProjectReference>
+    </ProjectReference>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <ClCompile>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <WarningLevel>TurnOffAllWarnings</WarningLevel>
+      <AdditionalIncludeDirectories>..\Game;..\Engine;..\CommonUtilities;nlohmann;..;..\..\Intermediate\INTERNAL_Shaders;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <Optimization>Disabled</Optimization>
+      <RuntimeLibrary>MultiThreadedDLL</RuntimeLibrary>
+      <LanguageStandard>stdcpp20</LanguageStandard>
+      <ExternalWarningLevel>Level3</ExternalWarningLevel>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+    </Link>
+    <ProjectReference>
+    </ProjectReference>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClInclude Include="Box3D\base.h" />
+    <ClInclude Include="Box3D\box3d.h" />
+    <ClInclude Include="Box3D\collision.h" />
+    <ClInclude Include="Box3D\config.h" />
+    <ClInclude Include="Box3D\constants.h" />
+    <ClInclude Include="Box3D\id.h" />
+    <ClInclude Include="Box3D\math_functions.h" />
+    <ClInclude Include="Box3D\types.h" />
+    <ClInclude Include="CommandLineParser\CommandLineParser.h" />
+    <ClInclude Include="DDSLoader\DDSTextureLoader11.h" />
+    <ClInclude Include="Fmod\SoundEngine.h" />
+    <ClInclude Include="Fmod\SoundEngineStructs.h" />
+    <ClInclude Include="Fmod\fmod.h" />
+    <ClInclude Include="Fmod\fmod_codec.h" />
+    <ClInclude Include="Fmod\fmod_common.h" />
+    <ClInclude Include="Fmod\fmod_dsp.h" />
+    <ClInclude Include="Fmod\fmod_dsp_effects.h" />
+    <ClInclude Include="Fmod\fmod_errors.h" />
+    <ClInclude Include="Fmod\fmod_output.h" />
+    <ClInclude Include="ImGui\imconfig.h" />
+    <ClInclude Include="ImGui\imgui.h" />
+    <ClInclude Include="ImGui\imgui_impl_dx11.h" />
+    <ClInclude Include="ImGui\imgui_impl_win32.h" />
+    <ClInclude Include="ImGui\imgui_internal.h" />
+    <ClInclude Include="ImGui\imstb_rectpack.h" />
+    <ClInclude Include="ImGui\imstb_textedit.h" />
+    <ClInclude Include="ImGui\imstb_truetype.h" />
+    <ClInclude Include="NoclipDeveloperConsole\noclip.h" />
+    <ClInclude Include="TGAFBX\Importer.h" />
+    <ClInclude Include="TGAFBX\TGAFbx.h" />
+    <ClInclude Include="TGAFBX\TgaFbxStructs.h" />
+    <ClInclude Include="TGAFBX\Version.h" />
+    <ClInclude Include="nlohmann\nlohmann\adl_serializer.hpp" />
+    <ClInclude Include="nlohmann\nlohmann\byte_container_with_subtype.hpp" />
+    <ClInclude Include="nlohmann\nlohmann\detail\abi_macros.hpp" />
+    <ClInclude Include="nlohmann\nlohmann\detail\conversions\from_json.hpp" />
+    <ClInclude Include="nlohmann\nlohmann\detail\conversions\to_chars.hpp" />
+    <ClInclude Include="nlohmann\nlohmann\detail\conversions\to_json.hpp" />
+    <ClInclude Include="nlohmann\nlohmann\detail\exceptions.hpp" />
+    <ClInclude Include="nlohmann\nlohmann\detail\hash.hpp" />
+    <ClInclude Include="nlohmann\nlohmann\detail\input\binary_reader.hpp" />
+    <ClInclude Include="nlohmann\nlohmann\detail\input\input_adapters.hpp" />
+    <ClInclude Include="nlohmann\nlohmann\detail\input\json_sax.hpp" />
+    <ClInclude Include="nlohmann\nlohmann\detail\input\lexer.hpp" />
+    <ClInclude Include="nlohmann\nlohmann\detail\input\number_parse.hpp" />
+    <ClInclude Include="nlohmann\nlohmann\detail\input\parser.hpp" />
+    <ClInclude Include="nlohmann\nlohmann\detail\input\position_t.hpp" />
+    <ClInclude Include="nlohmann\nlohmann\detail\input\string_scan.hpp" />
+    <ClInclude Include="nlohmann\nlohmann\detail\iterators\internal_iterator.hpp" />
+    <ClInclude Include="nlohmann\nlohmann\detail\iterators\iter_impl.hpp" />
+    <ClInclude Include="nlohmann\nlohmann\detail\iterators\iteration_proxy.hpp" />
+    <ClInclude Include="nlohmann\nlohmann\detail\iterators\iterator_traits.hpp" />
+    <ClInclude Include="nlohmann\nlohmann\detail\iterators\json_reverse_iterator.hpp" />
+    <ClInclude Include="nlohmann\nlohmann\detail\iterators\primitive_iterator.hpp" />
+    <ClInclude Include="nlohmann\nlohmann\detail\json_custom_base_class.hpp" />
+    <ClInclude Include="nlohmann\nlohmann\detail\json_pointer.hpp" />
+    <ClInclude Include="nlohmann\nlohmann\detail\json_ref.hpp" />
+    <ClInclude Include="nlohmann\nlohmann\detail\macro_scope.hpp" />
+    <ClInclude Include="nlohmann\nlohmann\detail\macro_unscope.hpp" />
+    <ClInclude Include="nlohmann\nlohmann\detail\meta\call_std\begin.hpp" />
+    <ClInclude Include="nlohmann\nlohmann\detail\meta\call_std\end.hpp" />
+    <ClInclude Include="nlohmann\nlohmann\detail\meta\cpp_future.hpp" />
+    <ClInclude Include="nlohmann\nlohmann\detail\meta\detected.hpp" />
+    <ClInclude Include="nlohmann\nlohmann\detail\meta\identity_tag.hpp" />
+    <ClInclude Include="nlohmann\nlohmann\detail\meta\is_sax.hpp" />
+    <ClInclude Include="nlohmann\nlohmann\detail\meta\logic.hpp" />
+    <ClInclude Include="nlohmann\nlohmann\detail\meta\std_fs.hpp" />
+    <ClInclude Include="nlohmann\nlohmann\detail\meta\type_traits.hpp" />
+    <ClInclude Include="nlohmann\nlohmann\detail\meta\void_t.hpp" />
+    <ClInclude Include="nlohmann\nlohmann\detail\output\binary_writer.hpp" />
+    <ClInclude Include="nlohmann\nlohmann\detail\output\output_adapters.hpp" />
+    <ClInclude Include="nlohmann\nlohmann\detail\output\serializer.hpp" />
+    <ClInclude Include="nlohmann\nlohmann\detail\string_concat.hpp" />
+    <ClInclude Include="nlohmann\nlohmann\detail\string_escape.hpp" />
+    <ClInclude Include="nlohmann\nlohmann\detail\string_utils.hpp" />
+    <ClInclude Include="nlohmann\nlohmann\detail\value_t.hpp" />
+    <ClInclude Include="nlohmann\nlohmann\json.hpp" />
+    <ClInclude Include="nlohmann\nlohmann\json_fwd.hpp" />
+    <ClInclude Include="nlohmann\nlohmann\ordered_map.hpp" />
+    <ClInclude Include="nlohmann\nlohmann\thirdparty\hedley\hedley.hpp" />
+    <ClInclude Include="nlohmann\nlohmann\thirdparty\hedley\hedley_undef.hpp" />
+    <ClInclude Include="stb\stb_image.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="CommandLineParser\CommandLineParser.cpp" />
+    <ClCompile Include="DDSLoader\DDSTextureLoader11.cpp" />
+    <ClCompile Include="ImGui\imgui.cpp" />
+    <ClCompile Include="ImGui\imgui_demo.cpp" />
+    <ClCompile Include="ImGui\imgui_draw.cpp" />
+    <ClCompile Include="ImGui\imgui_impl_dx11.cpp" />
+    <ClCompile Include="ImGui\imgui_impl_win32.cpp" />
+    <ClCompile Include="ImGui\imgui_tables.cpp" />
+    <ClCompile Include="ImGui\imgui_widgets.cpp" />
+    <ClCompile Include="stb\stb_image.cpp" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets">
+  </ImportGroup>
+</Project>
