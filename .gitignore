@@ -1,0 +1,13 @@
+StableBin
+Bin
+Lib
+Engine/Local
+Engine/Temp
+.p4ignore
+*.vs/
+Data/Scenes
+Intermediate
+*/Temp*/
+*.pch
+*.zip
+**.sln*
