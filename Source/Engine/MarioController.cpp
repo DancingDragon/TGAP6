@@ -111,6 +111,8 @@ void MarioController::Move(bool aAirborneStatus)
 	float stick = wishDir.LengthSqr() > 0;//TODO replace with inputmagnitude? built in?
 	wishDir *= stick; 
 	b3Vec3 currentVelocity = b3Body_GetLinearVelocity(HandleToId(myRB->bodyHandle));
+	if (stick)
+		GetEntity()->GetComponent<Geometry>()->transform.myRotation= CommonUtilities::Quaternion::FromDirection(wishDir);
 
 
 	float dx = wishDir.x * myConfig.runSpeed - currentVelocity.x;
