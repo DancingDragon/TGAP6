@@ -17,6 +17,11 @@ void MarioController::Start()
 	myAnimator = GetEntity()->GetComponent<Animator>();
 	myCurrentState = std::make_unique<MarioIdleState>();
 	myCurrentState->OnEnter(*this, nullptr);
+	b3MotionLocks locks = {};
+	locks.angularX = true;
+	locks.angularY = true;
+	locks.angularZ = true;
+	b3Body_SetMotionLocks(HandleToId(myRB->bodyHandle), locks);
 }
 
 void MarioController::Update(const float aDeltaTime)
@@ -78,9 +83,29 @@ void MarioController::DrawConfigWindow()
 
 }
 
-void MarioController::Move(CommonUtilities::Vector3f aVelocity)
+void MarioController::Move(bool aAirborneStatus)
 {
+	// wishDir: camera-relative, normalized, y = 0. stick: 0..1
+	
+	CommonUtilities::Vector3f wishDir = GetEntity()->GetTransform()->GetForwardVector(); //TODO replace with inputdir
+	float stick = Input::GetKey(KeyCode::W);//TODO replace with inputmagnitude? built in?
+	wishDir *= stick; 
+	b3Vec3 currentVelocity = b3Body_GetLinearVelocity(HandleToId(myRB->bodyHandle));
 
+
+	float dx = wishDir.x * myConfig.runSpeed - currentVelocity.x;
+	float dz = wishDir.z * myConfig.runSpeed - currentVelocity.z;
+	float forcelength = sqrt(dx * dx + dz * dz);
+
+	float rate = stick > 0.f ? myConfig.accelleration : myConfig.deaccelleration;
+	if (!aAirborneStatus) rate *= myConfig.aircontrolAccMult;
+
+	float maxForce = rate * Time::GetFixedDeltaTime();
+	if (forcelength > maxForce) { dx *= maxForce / forcelength; dz *= maxForce / forcelength; }
+
+	currentVelocity.x += dx;
+	currentVelocity.z += dz;
+	b3Body_SetLinearVelocity(HandleToId(myRB->bodyHandle), currentVelocity);
 }
 
 void MarioIdleState::OnEnter(MarioController& aMarioController, MarioState* aFromState)
@@ -92,10 +117,10 @@ void MarioIdleState::OnEnter(MarioController& aMarioController, MarioState* aFro
 
 std::unique_ptr<MarioState> MarioIdleState::OnUpdate(MarioController& aMarioController)
 {
-	//if (Input::IsKeyPressed(KeyCode::W))
-	//{
-	//	return std::make_unique<MarioRunState>();
-	//}
+	if (Input::IsKeyPressed(KeyCode::W))
+	{
+		return std::make_unique<MarioRunState>();
+	}
 
 	if (Input::IsKeyPressed(KeyCode::V))
 	{
@@ -115,6 +140,7 @@ void MarioRunState::OnEnter(MarioController& aMarioController, MarioState* aFrom
 
 std::unique_ptr<MarioState> MarioRunState::OnUpdate(MarioController& aMarioController)
 {
+	aMarioController.Move(false);
 	return nullptr;
 }
 

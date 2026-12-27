@@ -335,6 +335,7 @@ void Game::LoadTestScene()
 		animator.SetAnimation(animationIdle);
 
 		entity->AddComponent<MarioController>();
+		
 	}
 
 	
