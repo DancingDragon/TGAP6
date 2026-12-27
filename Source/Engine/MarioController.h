@@ -39,6 +39,9 @@ public:
 	MarioJumpState() = default;
 	void OnEnter(MarioController& aMarioController, MarioState* aFromState) override;
 	std::unique_ptr<MarioState> OnUpdate(MarioController& aMarioController) override;
+
+private:
+	float myTimer = 0.f;
 };
 
 class MarioFallState : public MarioState
@@ -70,10 +73,18 @@ struct MarioConfig
 {
 	float runSpeed = 100.f;
 	float initialjumpForce = 100.f;
-	float additionalJumpForce = 10.f;
+	float additionalJumpForce = 0.f;
+	float additionalJumpTime = 0.4f;
+	float riseGravityScale = 1.f;
+	float fallGravityScale = 1.f;
+	float terminalVelocity = -5.f;
+	float accelleration = 1.f;
+	float deaccelleration = 1.f;
+	float aircontrolAccMult = 1.f;
+
+
 	float friction = 0.f;
-	float airFriction = 0.f;
-	float gravityScale = 1.f;
+	CommonUtilities::Vector3f movement;
 };
 
 
@@ -87,6 +98,8 @@ public:
 	bool Load([[maybe_unused]]const nlohmann::json& someData) override { return true; }
 	
 	void DrawConfigWindow();
+
+	void Move(bool aAirborneStatus);
 
 	Rigidbody* myRB;
 	Animator* myAnimator;

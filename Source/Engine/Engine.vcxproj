@@ -276,219 +276,189 @@
       <ShaderType>Pixel</ShaderType>
       <VariableName>INTERNAL_Brdf_LUT_PS_ByteCode</VariableName>
       <HeaderFileOutput>../../Intermediate/INTERNAL_Shaders/INTERNAL_Brdf_LUT_PS.h</HeaderFileOutput>
-      <ObjectFileOutput>
-      </ObjectFileOutput>
+      <ObjectFileOutput></ObjectFileOutput>
     </FxCompile>
     <FxCompile Include="Renderer\Shaders\Lighting\CubeShadow_GS.hlsl">
       <ShaderType>Geometry</ShaderType>
       <VariableName>INTERNAL_CubeShadow_GS_ByteCode</VariableName>
       <HeaderFileOutput>../../Intermediate/INTERNAL_Shaders/INTERNAL_CubeShadow_GS.h</HeaderFileOutput>
-      <ObjectFileOutput>
-      </ObjectFileOutput>
+      <ObjectFileOutput></ObjectFileOutput>
     </FxCompile>
     <FxCompile Include="Renderer\Shaders\Lighting\DeferredAmbientLight_PS.hlsl">
       <ShaderType>Pixel</ShaderType>
       <VariableName>INTERNAL_DeferredAmbientLight_PS_ByteCode</VariableName>
       <HeaderFileOutput>../../Intermediate/INTERNAL_Shaders/INTERNAL_DeferredAmbientLight_PS.h</HeaderFileOutput>
-      <ObjectFileOutput>
-      </ObjectFileOutput>
+      <ObjectFileOutput></ObjectFileOutput>
     </FxCompile>
     <FxCompile Include="Renderer\Shaders\Lighting\DeferredDirectionalLight_PS.hlsl">
       <ShaderType>Pixel</ShaderType>
       <VariableName>INTERNAL_DeferredDirectionalLight_PS_ByteCode</VariableName>
       <HeaderFileOutput>../../Intermediate/INTERNAL_Shaders/INTERNAL_DeferredDirectionalLight_PS.h</HeaderFileOutput>
-      <ObjectFileOutput>
-      </ObjectFileOutput>
+      <ObjectFileOutput></ObjectFileOutput>
     </FxCompile>
     <FxCompile Include="Renderer\Shaders\Lighting\DeferredPointLight_PS.hlsl">
       <ShaderType>Pixel</ShaderType>
       <VariableName>INTERNAL_DeferredPointLight_PS_ByteCode</VariableName>
       <HeaderFileOutput>../../Intermediate/INTERNAL_Shaders/INTERNAL_DeferredPointLight_PS.h</HeaderFileOutput>
-      <ObjectFileOutput>
-      </ObjectFileOutput>
+      <ObjectFileOutput></ObjectFileOutput>
     </FxCompile>
     <FxCompile Include="Renderer\Shaders\Lighting\DeferredSpotLight_PS.hlsl">
       <ShaderType>Pixel</ShaderType>
       <VariableName>INTERNAL_DeferredSpotLight_PS_ByteCode</VariableName>
       <HeaderFileOutput>../../Intermediate/INTERNAL_Shaders/INTERNAL_DeferredSpotLight_PS.h</HeaderFileOutput>
-      <ObjectFileOutput>
-      </ObjectFileOutput>
+      <ObjectFileOutput></ObjectFileOutput>
     </FxCompile>
     <FxCompile Include="Renderer\Shaders\Lighting\Lit_PS.hlsl">
       <ShaderType>Pixel</ShaderType>
       <VariableName>INTERNAL_Lit_PS_ByteCode</VariableName>
       <HeaderFileOutput>../../Intermediate/INTERNAL_Shaders/INTERNAL_Lit_PS.h</HeaderFileOutput>
-      <ObjectFileOutput>
-      </ObjectFileOutput>
+      <ObjectFileOutput></ObjectFileOutput>
     </FxCompile>
     <FxCompile Include="Renderer\Shaders\Lighting\Unlit_PS.hlsl">
       <ShaderType>Pixel</ShaderType>
       <VariableName>INTERNAL_Unlit_PS_ByteCode</VariableName>
       <HeaderFileOutput>../../Intermediate/INTERNAL_Shaders/INTERNAL_Unlit_PS.h</HeaderFileOutput>
-      <ObjectFileOutput>
-      </ObjectFileOutput>
+      <ObjectFileOutput></ObjectFileOutput>
     </FxCompile>
     <FxCompile Include="Renderer\Shaders\Particles\Particle_GS.hlsl">
       <ShaderType>Geometry</ShaderType>
       <VariableName>INTERNAL_Particle_GS_ByteCode</VariableName>
       <HeaderFileOutput>../../Intermediate/INTERNAL_Shaders/INTERNAL_Particle_GS.h</HeaderFileOutput>
-      <ObjectFileOutput>
-      </ObjectFileOutput>
+      <ObjectFileOutput></ObjectFileOutput>
     </FxCompile>
     <FxCompile Include="Renderer\Shaders\Particles\Particle_PS.hlsl">
       <ShaderType>Pixel</ShaderType>
       <VariableName>INTERNAL_Particle_PS_ByteCode</VariableName>
       <HeaderFileOutput>../../Intermediate/INTERNAL_Shaders/INTERNAL_Particle_PS.h</HeaderFileOutput>
-      <ObjectFileOutput>
-      </ObjectFileOutput>
+      <ObjectFileOutput></ObjectFileOutput>
     </FxCompile>
     <FxCompile Include="Renderer\Shaders\Particles\Particle_VS.hlsl">
       <ShaderType>Vertex</ShaderType>
       <VariableName>INTERNAL_Particle_VS_ByteCode</VariableName>
       <HeaderFileOutput>../../Intermediate/INTERNAL_Shaders/INTERNAL_Particle_VS.h</HeaderFileOutput>
-      <ObjectFileOutput>
-      </ObjectFileOutput>
+      <ObjectFileOutput></ObjectFileOutput>
       <AdditionalOptions>/WX %(AdditionalOptions)</AdditionalOptions>
     </FxCompile>
     <FxCompile Include="Renderer\Shaders\PostProcessing\BloomApply_PS.hlsl">
       <ShaderType>Pixel</ShaderType>
       <VariableName>INTERNAL_BloomApply_PS_ByteCode</VariableName>
       <HeaderFileOutput>../../Intermediate/INTERNAL_Shaders/INTERNAL_BloomApply_PS.h</HeaderFileOutput>
-      <ObjectFileOutput>
-      </ObjectFileOutput>
+      <ObjectFileOutput></ObjectFileOutput>
     </FxCompile>
     <FxCompile Include="Renderer\Shaders\PostProcessing\BloomDownsample_PS.hlsl">
       <ShaderType>Pixel</ShaderType>
       <VariableName>INTERNAL_BloomDownsample_PS_ByteCode</VariableName>
       <HeaderFileOutput>../../Intermediate/INTERNAL_Shaders/INTERNAL_BloomDownsample_PS.h</HeaderFileOutput>
-      <ObjectFileOutput>
-      </ObjectFileOutput>
+      <ObjectFileOutput></ObjectFileOutput>
     </FxCompile>
     <FxCompile Include="Renderer\Shaders\PostProcessing\BloomUpsample_PS.hlsl">
       <ShaderType>Pixel</ShaderType>
       <VariableName>INTERNAL_BloomUpsample_PS_ByteCode</VariableName>
       <HeaderFileOutput>../../Intermediate/INTERNAL_Shaders/INTERNAL_BloomUpsample_PS.h</HeaderFileOutput>
-      <ObjectFileOutput>
-      </ObjectFileOutput>
+      <ObjectFileOutput></ObjectFileOutput>
     </FxCompile>
     <FxCompile Include="Renderer\Shaders\PostProcessing\TonemapCopy_PS.hlsl">
       <ShaderType>Pixel</ShaderType>
       <VariableName>INTERNAL_TonemapCopy_PS_ByteCode</VariableName>
       <HeaderFileOutput>../../Intermediate/INTERNAL_Shaders/INTERNAL_TonemapCopy_PS.h</HeaderFileOutput>
-      <ObjectFileOutput>
-      </ObjectFileOutput>
+      <ObjectFileOutput></ObjectFileOutput>
     </FxCompile>
     <FxCompile Include="Renderer\Shaders\PostProcessing\VBAO_PS.hlsl">
       <ShaderType>Pixel</ShaderType>
       <VariableName>INTERNAL_VBAO_PS_ByteCode</VariableName>
       <HeaderFileOutput>../../Intermediate/INTERNAL_Shaders/INTERNAL_VBAO_PS.h</HeaderFileOutput>
-      <ObjectFileOutput>
-      </ObjectFileOutput>
+      <ObjectFileOutput></ObjectFileOutput>
     </FxCompile>
     <FxCompile Include="Renderer\Shaders\ShaderUtils\Copy_PS.hlsl">
       <ShaderType>Pixel</ShaderType>
       <VariableName>INTERNAL_Copy_PS_ByteCode</VariableName>
       <HeaderFileOutput>../../Intermediate/INTERNAL_Shaders/INTERNAL_Copy_PS.h</HeaderFileOutput>
-      <ObjectFileOutput>
-      </ObjectFileOutput>
+      <ObjectFileOutput></ObjectFileOutput>
     </FxCompile>
     <FxCompile Include="Renderer\Shaders\ShaderUtils\Copy_VS.hlsl">
       <ShaderType>Vertex</ShaderType>
       <VariableName>INTERNAL_Copy_VS_ByteCode</VariableName>
       <HeaderFileOutput>../../Intermediate/INTERNAL_Shaders/INTERNAL_Copy_VS.h</HeaderFileOutput>
-      <ObjectFileOutput>
-      </ObjectFileOutput>
+      <ObjectFileOutput></ObjectFileOutput>
       <AdditionalOptions>/WX %(AdditionalOptions)</AdditionalOptions>
     </FxCompile>
     <FxCompile Include="Renderer\Shaders\ShaderUtils\DebugCopy_PS.hlsl">
       <ShaderType>Pixel</ShaderType>
       <VariableName>INTERNAL_DebugCopy_PS_ByteCode</VariableName>
       <HeaderFileOutput>../../Intermediate/INTERNAL_Shaders/INTERNAL_DebugCopy_PS.h</HeaderFileOutput>
-      <ObjectFileOutput>
-      </ObjectFileOutput>
+      <ObjectFileOutput></ObjectFileOutput>
     </FxCompile>
     <FxCompile Include="Renderer\Shaders\ShaderUtils\Decal_PS.hlsl">
       <ShaderType>Pixel</ShaderType>
       <VariableName>INTERNAL_Decal_PS_ByteCode</VariableName>
       <HeaderFileOutput>../../Intermediate/INTERNAL_Shaders/INTERNAL_Decal_PS.h</HeaderFileOutput>
-      <ObjectFileOutput>
-      </ObjectFileOutput>
+      <ObjectFileOutput></ObjectFileOutput>
     </FxCompile>
     <FxCompile Include="Renderer\Shaders\ShaderUtils\Decal_VS.hlsl">
       <ShaderType>Vertex</ShaderType>
       <VariableName>INTERNAL_Decal_VS_ByteCode</VariableName>
       <HeaderFileOutput>../../Intermediate/INTERNAL_Shaders/INTERNAL_Decal_VS.h</HeaderFileOutput>
-      <ObjectFileOutput>
-      </ObjectFileOutput>
+      <ObjectFileOutput></ObjectFileOutput>
       <AdditionalOptions>/WX %(AdditionalOptions)</AdditionalOptions>
     </FxCompile>
     <FxCompile Include="Renderer\Shaders\ShaderUtils\Deferred_PS.hlsl">
       <ShaderType>Pixel</ShaderType>
       <VariableName>INTERNAL_Deferred_PS_ByteCode</VariableName>
       <HeaderFileOutput>../../Intermediate/INTERNAL_Shaders/INTERNAL_Deferred_PS.h</HeaderFileOutput>
-      <ObjectFileOutput>
-      </ObjectFileOutput>
+      <ObjectFileOutput></ObjectFileOutput>
     </FxCompile>
     <FxCompile Include="Renderer\Shaders\ShaderUtils\Lines_PS.hlsl">
       <ShaderType>Pixel</ShaderType>
       <VariableName>INTERNAL_Lines_PS_ByteCode</VariableName>
       <HeaderFileOutput>../../Intermediate/INTERNAL_Shaders/INTERNAL_Lines_PS.h</HeaderFileOutput>
-      <ObjectFileOutput>
-      </ObjectFileOutput>
+      <ObjectFileOutput></ObjectFileOutput>
     </FxCompile>
     <FxCompile Include="Renderer\Shaders\ShaderUtils\Lines_VS.hlsl">
       <ShaderType>Vertex</ShaderType>
       <VariableName>INTERNAL_Lines_VS_ByteCode</VariableName>
       <HeaderFileOutput>../../Intermediate/INTERNAL_Shaders/INTERNAL_Lines_VS.h</HeaderFileOutput>
-      <ObjectFileOutput>
-      </ObjectFileOutput>
+      <ObjectFileOutput></ObjectFileOutput>
       <AdditionalOptions>/WX %(AdditionalOptions)</AdditionalOptions>
     </FxCompile>
     <FxCompile Include="Renderer\Shaders\ShaderUtils\Quad_VS.hlsl">
       <ShaderType>Vertex</ShaderType>
       <VariableName>INTERNAL_Quad_VS_ByteCode</VariableName>
       <HeaderFileOutput>../../Intermediate/INTERNAL_Shaders/INTERNAL_Quad_VS.h</HeaderFileOutput>
-      <ObjectFileOutput>
-      </ObjectFileOutput>
+      <ObjectFileOutput></ObjectFileOutput>
       <AdditionalOptions>/WX %(AdditionalOptions)</AdditionalOptions>
     </FxCompile>
     <FxCompile Include="Renderer\Shaders\ShaderUtils\Surface_VS.hlsl">
       <ShaderType>Vertex</ShaderType>
       <VariableName>INTERNAL_Surface_VS_ByteCode</VariableName>
       <HeaderFileOutput>../../Intermediate/INTERNAL_Shaders/INTERNAL_Surface_VS.h</HeaderFileOutput>
-      <ObjectFileOutput>
-      </ObjectFileOutput>
+      <ObjectFileOutput></ObjectFileOutput>
       <AdditionalOptions>/WX %(AdditionalOptions)</AdditionalOptions>
     </FxCompile>
     <FxCompile Include="Renderer\Shaders\UI\Font_PS.hlsl">
       <ShaderType>Pixel</ShaderType>
       <VariableName>INTERNAL_Font_PS_ByteCode</VariableName>
       <HeaderFileOutput>../../Intermediate/INTERNAL_Shaders/INTERNAL_Font_PS.h</HeaderFileOutput>
-      <ObjectFileOutput>
-      </ObjectFileOutput>
+      <ObjectFileOutput></ObjectFileOutput>
     </FxCompile>
     <FxCompile Include="Renderer\Shaders\UI\Font_VS.hlsl">
       <ShaderType>Vertex</ShaderType>
       <VariableName>INTERNAL_Font_VS_ByteCode</VariableName>
       <HeaderFileOutput>../../Intermediate/INTERNAL_Shaders/INTERNAL_Font_VS.h</HeaderFileOutput>
-      <ObjectFileOutput>
-      </ObjectFileOutput>
+      <ObjectFileOutput></ObjectFileOutput>
       <AdditionalOptions>/WX %(AdditionalOptions)</AdditionalOptions>
     </FxCompile>
     <FxCompile Include="Renderer\Shaders\UI\ScreenSurface_VS.hlsl">
       <ShaderType>Vertex</ShaderType>
       <VariableName>INTERNAL_ScreenSurface_VS_ByteCode</VariableName>
       <HeaderFileOutput>../../Intermediate/INTERNAL_Shaders/INTERNAL_ScreenSurface_VS.h</HeaderFileOutput>
-      <ObjectFileOutput>
-      </ObjectFileOutput>
+      <ObjectFileOutput></ObjectFileOutput>
       <AdditionalOptions>/WX %(AdditionalOptions)</AdditionalOptions>
     </FxCompile>
     <FxCompile Include="Renderer\Shaders\UI\UIRender_PS.hlsl">
       <ShaderType>Pixel</ShaderType>
       <VariableName>INTERNAL_UIRender_PS_ByteCode</VariableName>
       <HeaderFileOutput>../../Intermediate/INTERNAL_Shaders/INTERNAL_UIRender_PS.h</HeaderFileOutput>
-      <ObjectFileOutput>
-      </ObjectFileOutput>
+      <ObjectFileOutput></ObjectFileOutput>
     </FxCompile>
   </ItemGroup>
   <ItemGroup>

@@ -107,6 +107,7 @@
     <ClInclude Include="Inventory\Item.h">
       <Filter>Inventory</Filter>
     </ClInclude>
+    <ClInclude Include="MarioController.h" />
     <ClInclude Include="Misc\JsonHelpers.h">
       <Filter>Misc</Filter>
     </ClInclude>
@@ -290,9 +291,6 @@
     <ClInclude Include="Scene\Scene.h">
       <Filter>Scene</Filter>
     </ClInclude>
-    <ClInclude Include="MarioController.h">
-      <Filter>Scene\EngineComponents</Filter>
-    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Audio\AudioManager.cpp">
@@ -315,6 +313,7 @@
     <ClCompile Include="Inventory\Item.cpp">
       <Filter>Inventory</Filter>
     </ClCompile>
+    <ClCompile Include="MarioController.cpp" />
     <ClCompile Include="Misc\JsonHelpers.cpp">
       <Filter>Misc</Filter>
     </ClCompile>
@@ -459,7 +458,6 @@
     <ClCompile Include="Scene\Scene.cpp">
       <Filter>Scene</Filter>
     </ClCompile>
-    <ClCompile Include="MarioController.cpp" />
   </ItemGroup>
   <ItemGroup>
     <FxCompile Include="Renderer\Shaders\Lighting\Brdf_LUT_PS.hlsl">

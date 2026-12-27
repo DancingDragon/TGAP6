@@ -24,6 +24,26 @@ void MarioController::Update(const float aDeltaTime)
 	DrawConfigWindow();
 	aDeltaTime;
 
+	myConfig.movement = { 0.f, 0.f, 0.f };
+	if (Input::GetKey(KeyCode::Up))
+	{
+		myConfig.movement.z += 1;
+	}
+	if (Input::GetKey(KeyCode::Down))
+	{
+		myConfig.movement.z -= 1;
+	}
+	if (Input::GetKey(KeyCode::Left))
+	{
+		myConfig.movement.x -= 1;
+	}
+	if (Input::GetKey(KeyCode::Right))
+	{
+		myConfig.movement.x += 1;
+	}
+	myConfig.movement.Normalize();
+
+
 	std::unique_ptr<MarioState> transitionState = myCurrentState->OnUpdate(*this);
 	if (transitionState)
 	{
@@ -33,20 +53,33 @@ void MarioController::Update(const float aDeltaTime)
 
 }
 
+
 void MarioController::DrawConfigWindow()
 {
 	if (ImGui::Begin("Mario Settings"))
 	{
 		ImGui::Text(typeid(*myCurrentState).name());
-		ImGui::DragFloat("Run Speed", &myConfig.runSpeed, 1.f);
-		ImGui::DragFloat("Initial Jump Force", &myConfig.initialjumpForce, 1.f);
-		ImGui::DragFloat("Additional Jump Force", &myConfig.additionalJumpForce, 0.5f);
-		ImGui::DragFloat("Friction", &myConfig.friction, 0.01f);
-		ImGui::DragFloat("Air Friction", &myConfig.airFriction, 0.01f);
-		ImGui::DragFloat("Gravity Scale", &myConfig.gravityScale, 0.01f);
+		ImGui::SeparatorText("Running");
+		ImGui::DragFloat("Run Speed", &myConfig.runSpeed, 1.f, 0, std::numeric_limits<float>::max());
+		ImGui::DragFloat("Accelleration", &myConfig.accelleration, 1.f, 0, std::numeric_limits<float>::max());
+		ImGui::DragFloat("Deaccelleration", &myConfig.deaccelleration, 1.f, 0, std::numeric_limits<float>::max());
+
+		ImGui::SeparatorText("Jumping");
+		ImGui::DragFloat("Initial Jump Impluse", &myConfig.initialjumpForce, 1.f, 0, std::numeric_limits<float>::max());
+		ImGui::DragFloat("Additional Jump Force", &myConfig.additionalJumpForce, 0.5f, 0, std::numeric_limits<float>::max());
+		ImGui::DragFloat("Additional Jump Time", &myConfig.additionalJumpTime, 0.01f, 0, std::numeric_limits<float>::max());
+		ImGui::DragFloat("Rise Gravity Scale", &myConfig.riseGravityScale, 0.01f, 0, std::numeric_limits<float>::max());
+		ImGui::DragFloat("Fall Gravity Scale", &myConfig.fallGravityScale, 0.01f, 0, std::numeric_limits<float>::max());
+		ImGui::DragFloat("Terminal Fall Velocity", &myConfig.terminalVelocity, 0.5f, -std::numeric_limits<float>::max(), 0);
+		ImGui::DragFloat("AirControl AccellerationMult", &myConfig.aircontrolAccMult, 0.1f, 0, std::numeric_limits<float>::max());
 
 		ImGui::End();
 	}
+
+}
+
+void MarioController::Move(CommonUtilities::Vector3f aVelocity)
+{
 
 }
 
@@ -90,6 +123,7 @@ void MarioJumpState::OnEnter(MarioController& aMarioController, MarioState* aFro
 
 	std::string animName = "Data/Meshes/mario/jump.fbx";
 	int jumpNbr = 1;
+	myTimer = aMarioController.myConfig.additionalJumpTime;
 	if (typeid(*aFromState) == typeid(MarioLandState))
 	{
 		jumpNbr = 2;
@@ -99,24 +133,28 @@ void MarioJumpState::OnEnter(MarioController& aMarioController, MarioState* aFro
 	aMarioController.myAnimator->SetAnimation(animationIdle, 0.2f);
 	aMarioController.myAnimator->SetOverlayAnimation(nullptr, 0.2f);
 	
-	b3Body_SetGravityScale(BODYID, aMarioController.myConfig.gravityScale);
+	b3Body_SetGravityScale(BODYID, aMarioController.myConfig.riseGravityScale);
 	b3Body_ApplyLinearImpulseToCenter(BODYID, b3Vec3{ 0,1,0 } * aMarioController.myConfig.initialjumpForce * b3Body_GetMass(BODYID), true);
 }
 
 std::unique_ptr<MarioState> MarioJumpState::OnUpdate(MarioController& aMarioController)
 {
-	if (Input::GetKey(KeyCode::V))
+	if (Input::GetKey(KeyCode::V) && myTimer > 0.f)
 	{
 		b3Body_ApplyForceToCenter(BODYID, b3Vec3{ 0,1,0 } * aMarioController.myConfig.additionalJumpForce * b3Body_GetMass(BODYID), true);
+		myTimer -= Time::GetDeltaTime();
 		return nullptr;
 	}
-
+	else if (b3Body_GetLinearVelocity(BODYID).y > 0)
+		return nullptr;
 	return std::make_unique<MarioFallState>();
 }
 
 
 void MarioFallState::OnEnter(MarioController& aMarioController, MarioState* aFromState)
 {
+	b3Body_SetGravityScale(BODYID, aMarioController.myConfig.fallGravityScale);
+
 }
 
 std::unique_ptr<MarioState> MarioFallState::OnUpdate(MarioController& aMarioController)
@@ -125,7 +163,9 @@ std::unique_ptr<MarioState> MarioFallState::OnUpdate(MarioController& aMarioCont
 	{
 		return std::make_unique<MarioLandState>();
 	}
-
+	b3Vec3 velocity = b3Body_GetLinearVelocity(BODYID);
+	velocity.y = b3ClampFloat(velocity.y, aMarioController.myConfig.terminalVelocity, velocity.y);
+	b3Body_SetLinearVelocity(BODYID, velocity);
 	return nullptr;
 }
 
