@@ -87,8 +87,28 @@ void MarioController::Move(bool aAirborneStatus)
 {
 	// wishDir: camera-relative, normalized, y = 0. stick: 0..1
 	
-	CommonUtilities::Vector3f wishDir = GetEntity()->GetTransform()->GetForwardVector(); //TODO replace with inputdir
-	float stick = Input::GetKey(KeyCode::W);//TODO replace with inputmagnitude? built in?
+	Vector3f move;
+	float upAxis = 0;
+	if (Input::GetKey(KeyCode::W))
+	{
+		move.z += 1;
+	}
+	if (Input::GetKey(KeyCode::S))
+	{
+		move.z -= 1;
+	}
+	if (Input::GetKey(KeyCode::A))
+	{
+		move.x -= 1;
+	}
+	if (Input::GetKey(KeyCode::D))
+	{
+		move.x += 1;
+	}
+
+
+	CommonUtilities::Vector3f wishDir = move.GetNormalized(); //TODO replace with inputdir
+	float stick = wishDir.LengthSqr() > 0;//TODO replace with inputmagnitude? built in?
 	wishDir *= stick; 
 	b3Vec3 currentVelocity = b3Body_GetLinearVelocity(HandleToId(myRB->bodyHandle));
 
