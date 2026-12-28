@@ -105,7 +105,7 @@ void MarioController::Move(bool aAirborneStatus)
 	{
 		move.x += 1;
 	}
-
+	myConfig.movement = move;
 
 	CommonUtilities::Vector3f wishDir = move.GetNormalized(); //TODO replace with inputdir
 	float stick = wishDir.LengthSqr() > 0;//TODO replace with inputmagnitude? built in?
@@ -139,7 +139,7 @@ void MarioIdleState::OnEnter(MarioController& aMarioController, MarioState* aFro
 
 std::unique_ptr<MarioState> MarioIdleState::OnUpdate(MarioController& aMarioController)
 {
-	if (Input::IsKeyPressed(KeyCode::W))
+	if (Input::IsKeyPressed(KeyCode::W) || Input::IsKeyPressed(KeyCode::A) || Input::IsKeyPressed(KeyCode::S) || Input::IsKeyPressed(KeyCode::D))
 	{
 		return std::make_unique<MarioRunState>();
 	}
@@ -163,6 +163,11 @@ void MarioRunState::OnEnter(MarioController& aMarioController, MarioState* aFrom
 std::unique_ptr<MarioState> MarioRunState::OnUpdate(MarioController& aMarioController)
 {
 	aMarioController.Move(false);
+	if (Input::GetKey(KeyCode::V))
+		return std::make_unique<MarioJumpState>();
+
+	if (aMarioController.myConfig.movement.LengthSqr() == 0 && b3LengthSquared(b3Body_GetLinearVelocity(BODYID)) == 0)
+		return std::make_unique<MarioIdleState>();
 	return nullptr;
 }
 
