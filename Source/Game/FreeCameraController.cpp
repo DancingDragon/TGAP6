@@ -91,7 +91,10 @@ void FreeCameraController::Update()
 
 	const Matrix4f translation = Matrix4f::CreateTranslation(myPosition);
 	//const Matrix4f rotation = Matrix4f::CreateRotationAroundY(rotYrad) * Matrix4f::CreateRotationAroundY(rotXrad);
-	const Matrix4f rotation = myRotation.ToMatrix4x4();
+	
+	Matrix4f rotation = myRotation.ToMatrix4x4();
+	if (myFocus)
+		rotation = CommonUtilities::Quaternion::LookAt(myPosition, myFocus->GetTransform()->GetPosition()).ToMatrix4x4();
 	const Matrix4f objectToWorld = rotation * translation;
 
 	if (myCamera)
@@ -110,6 +113,11 @@ Vector3f FreeCameraController::GetLookDirection() const
 CommonUtilities::Vector3f FreeCameraController::GetPosition() const
 {
 	return myPosition;
+}
+
+void FreeCameraController::SetFocus(Entity* anEntity)
+{
+	myFocus = anEntity;
 }
 
 Camera* FreeCameraController::GetCamera()

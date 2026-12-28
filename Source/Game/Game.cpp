@@ -335,6 +335,7 @@ void Game::LoadTestScene()
 		animator.SetAnimation(animationIdle);
 
 		entity->AddComponent<MarioController>();
+		//myCamController.SetFocus(entity.Get());
 		
 	}
 
@@ -566,7 +567,7 @@ void Game::OnUpdate()
 
 	if (myShouldBeFreeCam)
 	{
-		myCamController.Update();
+		//myCamController.Update();
 	}
 
 
@@ -747,7 +748,18 @@ void Game::OnUpdate()
 	{
 		Time::SetFixedDeltaTime(1.f / 60.f);
 	}
+
+
+	const auto marioPos = myScene->GetAnyComponentByType<MarioController>()->GetEntity()->GetTransform()->GetPosition();
+	const Vector3f camPos = marioPos + Vector3f(0, 100, -500);
+	myFreeCam.SetPosition(camPos);
+	myFreeCam.SetView(Matrix4f::CreateTranslation(camPos).GetFastInverse());
+
 	myScene->myLoadingMutex.unlock();
+
+	//myFreeCam.SetPosition(myScene->GetAnyComponentByType<MarioController>()->GetEntity()->GetTransform()->GetPosition() + CommonUtilities::Vector3f(0, 100, -500));
+	//myFreeCam.SetRotation(CommonUtilities::Quaternion::LookAt(myFreeCam.GetPosition(),
+	//	myScene->GetAnyComponentByType<MarioController>()->GetEntity()->GetTransform()->GetPosition()).ToEuler());
 }
 void Game::OnFixedUpdate() {}
 void Game::OnRender(GraphicsCommandList& inoutCommandList)

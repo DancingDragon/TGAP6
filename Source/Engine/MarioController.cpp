@@ -22,13 +22,21 @@ void MarioController::Start()
 	locks.angularY = true;
 	locks.angularZ = true;
 	b3Body_SetMotionLocks(HandleToId(myRB->bodyHandle), locks);
+	b3ShapeId shape;
+	b3Body_GetShapes(HandleToId(myRB->bodyHandle), &shape, 1);
+	b3Shape_SetFriction(shape, 0);
 }
 
 void MarioController::Update(const float aDeltaTime)
 {
 	DrawConfigWindow();
 	aDeltaTime;
-
+	auto p = b3Body_GetPosition(HandleToId(myRB->bodyHandle));
+	static float x = 0;
+	if (x > p.x)
+		printf("%.4f", x);
+	x = p.x;
+	//printf("%.4f %.4f %.4f\n", (double)p.x, (double)p.y, (double)p.z);
 	myConfig.movement = { 0.f, 0.f, 0.f };
 	if (Input::GetKey(KeyCode::Up))
 	{
@@ -111,8 +119,8 @@ void MarioController::Move(bool aAirborneStatus)
 	float stick = wishDir.LengthSqr() > 0;//TODO replace with inputmagnitude? built in?
 	wishDir *= stick; 
 	b3Vec3 currentVelocity = b3Body_GetLinearVelocity(HandleToId(myRB->bodyHandle));
-	if (stick)
-		GetEntity()->GetComponent<Geometry>()->transform.myRotation= CommonUtilities::Quaternion::FromDirection(wishDir);
+	//if (stick)
+	//	GetEntity()->GetComponent<Geometry>()->transform.myRotation= CommonUtilities::Quaternion::FromDirection(wishDir);
 
 
 	float dx = wishDir.x * myConfig.runSpeed - currentVelocity.x;
@@ -230,6 +238,9 @@ void MarioLandState::OnEnter(MarioController& aMarioController, MarioState* aFro
 std::unique_ptr<MarioState> MarioLandState::OnUpdate(MarioController& aMarioController)
 {
 	//someframes for input of jump, otherwise go to idle/run.
+	if (aMarioController.myConfig.movement.LengthSqr() > 0)
+		return std::make_unique<MarioRunState>();
+		
 	return std::make_unique<MarioIdleState>();
 }
 
