@@ -54,6 +54,7 @@ void MarioController::Update(const float aDeltaTime)
 	std::unique_ptr<MarioState> transitionState = myCurrentState->OnUpdate(*this);
 	if (transitionState)
 	{
+		myCurrentState->OnExit(*this);
 		std::swap(myCurrentState, transitionState);
 		myCurrentState->OnEnter(*this, transitionState.get());
 	}
@@ -79,13 +80,20 @@ void MarioController::DrawConfigWindow()
 		ImGui::DragFloat("Fall Gravity Scale", &myConfig.fallGravityScale, 0.01f, 0, std::numeric_limits<float>::max());
 		ImGui::DragFloat("Terminal Fall Velocity", &myConfig.terminalVelocity, 0.5f, -std::numeric_limits<float>::max(), 0);
 		ImGui::DragFloat("AirControl AccellerationMult", &myConfig.aircontrolAccMult, 0.1f, 0, std::numeric_limits<float>::max());
+		
+		ImGui::SeparatorText("Slide");
+		ImGui::DragFloat("LoungeImpulse", &myConfig.loungeImpulse, 1.f, 0, std::numeric_limits<float>::max());
+		ImGui::DragFloat("Friction", &myConfig.slideFriction, 0.01f, 0, std::numeric_limits<float>::max());
+		ImGui::DragFloat("EndDuration", &myConfig.slideStopDuration, 0.1f, 0, std::numeric_limits<float>::max());
+		ImGui::DragFloat("ExitBoostThreshold", &myConfig.slideExitBoostThreshold, 1.f, 0, std::numeric_limits<float>::max());
+		ImGui::DragFloat("ExitBoostVelocity", &myConfig.slideExitBoostVelocity, 1.f, 0, std::numeric_limits<float>::max());
 
 		ImGui::SeparatorText("Misc");
 		ImGui::DragFloat("Land Duration", &myConfig.landDuration, 0.05f, 0, std::numeric_limits<float>::max());
 
 
-		ImGui::End();
 	}
+	ImGui::End();
 
 }
 
@@ -327,7 +335,7 @@ std::unique_ptr<MarioState> MarioTurnState::OnUpdate(MarioController& aMarioCont
 	if (Input::GetKey(KeyCode::Space))
 	{
 		aMarioController.myConfig.jumpIndex = 10;
-		b3Body_SetLinearVelocity(BODYID, ToVec3(myInitialVelocity * -1.f));
+		b3Body_SetLinearVelocity(BODYID, ToVec3(myInitialVelocity * -.5f));
 		return std::make_unique<MarioJumpState>();
 	}
 
@@ -346,6 +354,9 @@ void MarioLoungeState::OnEnter(MarioController& aMarioController, MarioState* aF
 	aMarioController.myAnimator->SetOverlayAnimation(nullptr, 0.2f);
 	myInitialVelocity = FromVec3(b3Body_GetLinearVelocity(BODYID));
 	b3Body_SetGravityScale(BODYID, aMarioController.myConfig.fallGravityScale);
+	b3Vec3 vel = b3Body_GetLinearVelocity(BODYID);
+	vel.y = 0;
+	b3Body_ApplyLinearImpulseToCenter(BODYID, b3Normalize(vel) * aMarioController.myConfig.loungeImpulse * b3Body_GetMass(BODYID), true);
 }
 
 std::unique_ptr<MarioState> MarioLoungeState::OnUpdate(MarioController& aMarioController)
@@ -367,15 +378,23 @@ void MarioSlideState::OnEnter(MarioController& aMarioController, MarioState* aFr
 {
 	b3ShapeId shape;
 	b3Body_GetShapes(BODYID, &shape, 1);
-	b3Shape_SetFriction(shape, 0.2f);
+	b3Shape_SetFriction(shape, aMarioController.myConfig.slideFriction);
+	myDuration = aMarioController.myConfig.slideStopDuration;
 }
 
 std::unique_ptr<MarioState> MarioSlideState::OnUpdate(MarioController& aMarioController)
 {
 	aMarioController.Move(0.f);
+	if (Input::IsKeyPressed(KeyCode::Space) && aMarioController.IsGrounded())
+	{
+		aMarioController.myConfig.jumpIndex = 0;
+		return std::make_unique<MarioJumpState>();
+	}
 	if (b3LengthSquared(b3Body_GetLinearVelocity(BODYID)) < 100.f)
 	{
-		return std::make_unique<MarioIdleState>();
+		if (myDuration < 0)
+			return std::make_unique<MarioIdleState>();
+		myDuration -= Time::GetDeltaTime();
 	}
 
 	return nullptr;
@@ -387,4 +406,14 @@ void MarioSlideState::OnExit(MarioController& aMarioController)
 	b3ShapeId shape;
 	b3Body_GetShapes(BODYID, &shape, 1);
 	b3Shape_SetFriction(shape, 0.f);
+
+	b3Vec3 vel = b3Body_GetLinearVelocity(BODYID);
+	float lensq = b3LengthSquared(vel);
+	if (lensq > aMarioController.myConfig.slideExitBoostThreshold * aMarioController.myConfig.slideExitBoostThreshold)
+	{
+		const float len = sqrt(lensq);
+		vel.y = 0;
+		vel = b3Normalize(vel);
+		b3Body_SetLinearVelocity(BODYID, vel * aMarioController.myConfig.slideExitBoostVelocity);
+	}
 }

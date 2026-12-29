@@ -95,13 +95,14 @@ public:
 
 private:
 	CommonUtilities::Vector3f myInitialVelocity;
+	float myDuration = 0.2f;
 };
 
 struct MarioConfig
 {
 	float runSpeed = 950.f;
 	float accelleration = 1600.f;
-	float deaccelleration = 1200.f;
+	float deaccelleration = 1400.f;
 	float initialjumpForce = 800.f;
 	float jumpmult = 1.7f;
 	float additionalJumpTime = 0.420f;
@@ -110,6 +111,12 @@ struct MarioConfig
 	float terminalVelocity = -4000.f;
 	float aircontrolAccMult = .4f;
 	float landDuration = 0.2f;
+
+	float loungeImpulse = 1000.f;
+	float slideStopDuration = 0.2f;
+	float slideFriction = 0.1f;
+	float slideExitBoostThreshold = 10.f;
+	float slideExitBoostVelocity = 1000.f;
 
 	CommonUtilities::Vector3f movement;
 	int jumpIndex = 0;
