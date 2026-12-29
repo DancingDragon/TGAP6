@@ -57,6 +57,8 @@
 #include <Components/Trigger.h>
 #include <Renderer/Particles/ParticleSystem.h>
 #include <MarioController.h>
+#include <ThirdParty/Box3D/box3d.h>
+#include <Engine/Physics/Box3DTranslations.h>
 
 using namespace ahh;
 using namespace CommonUtilities;
@@ -376,13 +378,16 @@ void Game::LoadTestScene()
 		Rigidbody& rb = *entity->AddComponent<Rigidbody>().Get();
 		BodyDescription desc;
 		desc.userData = entity.Get(); //this should be added automatically!
-		desc.isDynamic = false;
-		desc.isKinematic = true;
+		desc.isDynamic = true;
+		desc.isKinematic = false;
 		desc.position = transform.myPosition;
 		rb.bodyHandle = physicsWorld.CreateBody(desc);
 		ShapeDescription shapeDesc;
 		shapeDesc.userData = desc.userData;
 		auto shape = rb.bodyHandle.CreateBox(shapeDesc, { 510,510,510 }); //this should be computed from something?
+		
+		b3Shape_SetFriction(HandleToId(shape), 0);
+		rb.bodyHandle.SetLinearVelocity({ 100.f, 0, 0 });
 		rb.shapes.push_back(shape);
 	}
 	

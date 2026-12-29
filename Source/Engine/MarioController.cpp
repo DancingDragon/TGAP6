@@ -4,13 +4,13 @@
 #include <ResourceSystem/AssetLibrary.h>
 #include <Scene/Entity.h>
 #include <Input.h>
-#include <ThirdParty/Box3D/box3d.h>
 #include <Engine/Physics/Box3DTranslations.h>
 #include <ThirdParty/ImGui/imgui.h>
 #include <GameTime.h>
 #include <fstream>
 
 #define BODYID  HandleToId(aMarioController.myRB->bodyHandle)
+#define playerBit (1ull << 1)
 
 void MarioController::Start()
 {
@@ -25,6 +25,9 @@ void MarioController::Start()
 	b3Body_SetMotionLocks(HandleToId(myRB->bodyHandle), locks);
 	b3ShapeId shape;
 	b3Body_GetShapes(HandleToId(myRB->bodyHandle), &shape, 1);
+	b3Filter filter = b3Shape_GetFilter(shape);
+	filter.categoryBits = playerBit;
+	b3Shape_SetFilter(shape, filter, true);
 	b3Shape_SetFriction(shape, 0);
 }
 
@@ -120,13 +123,38 @@ void MarioController::DrawConfigWindow()
 
 }
 
-bool MarioController::IsGrounded() const
+bool MarioController::IsGrounded()
 {
-	return b3Body_GetLinearVelocity(HandleToId(myRB->bodyHandle)).y == 0 && GetEntity()->GetTransform()->GetPosition().y < 100.f;
+	const b3BodyId body = HandleToId(myRB->bodyHandle);
+
+	//TODO maybe fetch this??? maybe be able to read it from shape? its height/2 + radius
+	//why is it not height/2+ radius?? feels like just height/2 should be inside capsule??
+	const float centerToFeet = 40.f;
+	const float grace = 10.f;
+
+	b3Pos origin = b3Body_GetPosition(body);
+	const b3Vec3 translation = { 0.f, -(centerToFeet + grace), 0.f };
+
+	b3QueryFilter query = b3DefaultQueryFilter();
+	query.maskBits = ~playerBit;
+
+	const b3RayResult hit = b3World_CastRayClosest(b3Body_GetWorld(body), origin, translation, query);
+	if (!hit.hit || hit.normal.y < 0.7f)
+	{
+		myConfig.grounded = false;
+		return false;
+	}
+
+
+	myConfig.grounded = true;
+	myConfig.groundRayHit = hit;
+	return true;
+	//return b3Body_GetLinearVelocity(HandleToId(myRB->bodyHandle)).y == 0 && GetEntity()->GetTransform()->GetPosition().y < 100.f;
 }
 
 void MarioController::Move(float aMultiplier)
 {
+#pragma region TODO replace with actual input
 	// wishDir: camera-relative, normalized, y = 0. stick: 0..1
 	if (typeid(*myCurrentState) != typeid(MarioTurnState))
 	{
@@ -152,20 +180,18 @@ void MarioController::Move(float aMultiplier)
 	}
 
 	CommonUtilities::Vector3f wishDir = myConfig.movement.GetNormalized(); //TODO replace with inputdir
-	float stick = wishDir.LengthSqr() > 0;//TODO replace with inputmagnitude? built in?
+	float stick = wishDir.LengthSqr() > 0;//TODO replace with inputmagnitude? built into wishdir gotten from stick?
 	wishDir *= stick; 
+#pragma endregion
+
 	b3Vec3 currentVelocity = b3Body_GetLinearVelocity(HandleToId(myRB->bodyHandle));
-	if (stick)
+
+	b3Vec3 groundVelocity = myConfig.lastMovingGroundVelocity;
+	currentVelocity -= myConfig.lastMovingGroundVelocity;
+	if (myConfig.grounded)
 	{
-		CommonUtilities::Vector3f dir = FromVec3(b3Body_GetLinearVelocity(HandleToId(myRB->bodyHandle)));
-		dir.y = 0;
-		float len = dir.LengthSqr();
-		dir.Normalize();
-
-		if (len > 100.f)
-			GetEntity()->GetComponent<Geometry>()->transform.myRotation = CommonUtilities::Quaternion::FromDirection(dir);
+		groundVelocity = b3Body_GetWorldPointVelocity(b3Shape_GetBody(myConfig.groundRayHit.shapeId), myConfig.groundRayHit.point);
 	}
-
 
 	float dx = wishDir.x * myConfig.runSpeed - currentVelocity.x;
 	float dz = wishDir.z * myConfig.runSpeed - currentVelocity.z;
@@ -178,7 +204,20 @@ void MarioController::Move(float aMultiplier)
 
 	currentVelocity.x += dx;
 	currentVelocity.z += dz;
-	b3Body_SetLinearVelocity(HandleToId(myRB->bodyHandle), currentVelocity);
+
+	if (stick)
+	{
+		CommonUtilities::Vector3f dir = FromVec3(currentVelocity);
+		dir.y = 0;
+		float len = dir.LengthSqr();
+		dir.Normalize();
+
+		if (len > 100.f)
+			GetEntity()->GetComponent<Geometry>()->transform.myRotation = CommonUtilities::Quaternion::FromDirection(dir);
+	}
+
+	myConfig.lastMovingGroundVelocity = groundVelocity;
+	b3Body_SetLinearVelocity(HandleToId(myRB->bodyHandle), currentVelocity + groundVelocity);
 }
 
 void MarioIdleState::OnEnter(MarioController& aMarioController, MarioState* aFromState)
@@ -244,6 +283,8 @@ void MarioJumpState::OnEnter(MarioController& aMarioController, MarioState* aFro
 	std::string animName = "Data/Meshes/mario/jump.fbx";
 	myTimer = aMarioController.myConfig.additionalJumpTime;
 	float jumpMult = 1;
+	aMarioController.myConfig.canLounge = true;
+
 	switch (aMarioController.myConfig.jumpIndex)
 	{
 	case 1:
@@ -257,6 +298,10 @@ void MarioJumpState::OnEnter(MarioController& aMarioController, MarioState* aFro
 	case 10:
 		animName = "Data/Meshes/mario/jumpback.fbx";
 		jumpMult = aMarioController.myConfig.jumpmult * aMarioController.myConfig.jumpmult;
+		break;
+	case 11:
+		aMarioController.myConfig.canLounge = false;
+		aMarioController.myConfig.jumpIndex = 0;
 		break;
 	default:
 		aMarioController.myConfig.jumpIndex = 0;
@@ -272,7 +317,7 @@ void MarioJumpState::OnEnter(MarioController& aMarioController, MarioState* aFro
 std::unique_ptr<MarioState> MarioJumpState::OnUpdate(MarioController& aMarioController)
 {
 	aMarioController.Move(aMarioController.myConfig.aircontrolAccMult);
-	if (Input::IsKeyPressed(KeyCode::Control))
+	if (aMarioController.myConfig.canLounge && Input::IsKeyPressed(KeyCode::Control))
 	{
 		return std::make_unique<MarioLoungeState>();
 	}
@@ -295,7 +340,7 @@ void MarioFallState::OnEnter(MarioController& aMarioController, MarioState* aFro
 std::unique_ptr<MarioState> MarioFallState::OnUpdate(MarioController& aMarioController)
 {
 	aMarioController.Move(aMarioController.myConfig.aircontrolAccMult);
-	if (Input::IsKeyPressed(KeyCode::Control))
+	if (aMarioController.myConfig.canLounge && Input::IsKeyPressed(KeyCode::Control))
 	{
 		return std::make_unique<MarioLoungeState>();
 	}
@@ -380,6 +425,7 @@ void MarioLoungeState::OnEnter(MarioController& aMarioController, MarioState* aF
 	b3Body_SetGravityScale(BODYID, aMarioController.myConfig.fallGravityScale);
 	b3Vec3 vel = b3Body_GetLinearVelocity(BODYID);
 	vel.y = 0;
+	b3Body_SetLinearVelocity(BODYID, vel);
 	b3Body_ApplyLinearImpulseToCenter(BODYID, b3Normalize(vel) * aMarioController.myConfig.loungeImpulse * b3Body_GetMass(BODYID), true);
 }
 
@@ -411,7 +457,7 @@ std::unique_ptr<MarioState> MarioSlideState::OnUpdate(MarioController& aMarioCon
 	aMarioController.Move(0.f);
 	if (Input::IsKeyPressed(KeyCode::Space) && aMarioController.IsGrounded())
 	{
-		aMarioController.myConfig.jumpIndex = 0;
+		aMarioController.myConfig.jumpIndex = 11;
 		return std::make_unique<MarioJumpState>();
 	}
 	if (b3LengthSquared(b3Body_GetLinearVelocity(BODYID)) < 100.f)

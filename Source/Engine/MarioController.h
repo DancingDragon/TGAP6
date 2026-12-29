@@ -3,6 +3,8 @@
 #include <Scene/EngineComponents/Rigidbody.h>
 #include <Scene/EngineComponents/Animator.h>
 #include <memory>
+#include <ThirdParty/Box3D/box3d.h>
+
 class MarioController;
 
 class MarioState
@@ -119,8 +121,15 @@ struct MarioConfig
 	float slideExitBoostThreshold = 10.f;
 	float slideExitBoostVelocity = 1000.f;
 
+	//for internal use 
 	CommonUtilities::Vector3f movement;
+	
 	int jumpIndex = 0;
+	bool canLounge = true;
+	bool grounded = false;
+	bool wasGrounded = false;
+	b3RayResult groundRayHit;
+	b3Vec3 lastMovingGroundVelocity = {};
 
 	void Save() const;
 	void Load();
@@ -138,7 +147,7 @@ public:
 	
 	void DrawConfigWindow();
 
-	bool IsGrounded() const;
+	bool IsGrounded();
 
 	void Move(float aMultiplier = 1.f);
 
