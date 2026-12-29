@@ -8,6 +8,7 @@
 #include <Engine/Physics/Box3DTranslations.h>
 #include <ThirdParty/ImGui/imgui.h>
 #include <GameTime.h>
+#include <fstream>
 
 #define BODYID  HandleToId(aMarioController.myRB->bodyHandle)
 
@@ -67,31 +68,53 @@ void MarioController::DrawConfigWindow()
 	if (ImGui::Begin("Mario Settings"))
 	{
 		ImGui::Text(typeid(*myCurrentState).name());
-		ImGui::SeparatorText("Running");
-		ImGui::DragFloat("Run Speed", &myConfig.runSpeed, 1.f, 0, std::numeric_limits<float>::max());
-		ImGui::DragFloat("Accelleration", &myConfig.accelleration, 1.f, 0, std::numeric_limits<float>::max());
-		ImGui::DragFloat("Deaccelleration", &myConfig.deaccelleration, 1.f, 0, std::numeric_limits<float>::max());
+		ImGui::Separator();
+		if (ImGui::CollapsingHeader("Running"))
+		{
+			ImGui::DragFloat("Run Speed", &myConfig.runSpeed, 1.f, 0, std::numeric_limits<float>::max());
+			ImGui::DragFloat("Accelleration", &myConfig.accelleration, 1.f, 0, std::numeric_limits<float>::max());
+			ImGui::DragFloat("Deaccelleration", &myConfig.deaccelleration, 1.f, 0, std::numeric_limits<float>::max());
+			ImGui::DragFloat("TurnScale", &myConfig.turnScale, 0.05f, 0, 1.f);
+		}
 
-		ImGui::SeparatorText("Jumping");
-		ImGui::DragFloat("Initial Jump Impluse", &myConfig.initialjumpForce, 1.f, 0, std::numeric_limits<float>::max());
-		ImGui::DragFloat("JumpX Multiplier", &myConfig.jumpmult, 0.5f, 1, std::numeric_limits<float>::max());
-		ImGui::DragFloat("Additional Jump Time", &myConfig.additionalJumpTime, 0.01f, 0, std::numeric_limits<float>::max());
-		ImGui::DragFloat("Jump Gravity Scale", &myConfig.riseGravityScale, 0.01f, 0, std::numeric_limits<float>::max());
-		ImGui::DragFloat("Fall Gravity Scale", &myConfig.fallGravityScale, 0.01f, 0, std::numeric_limits<float>::max());
-		ImGui::DragFloat("Terminal Fall Velocity", &myConfig.terminalVelocity, 0.5f, -std::numeric_limits<float>::max(), 0);
-		ImGui::DragFloat("AirControl AccellerationMult", &myConfig.aircontrolAccMult, 0.1f, 0, std::numeric_limits<float>::max());
-		
-		ImGui::SeparatorText("Slide");
-		ImGui::DragFloat("LoungeImpulse", &myConfig.loungeImpulse, 1.f, 0, std::numeric_limits<float>::max());
-		ImGui::DragFloat("Friction", &myConfig.slideFriction, 0.01f, 0, std::numeric_limits<float>::max());
-		ImGui::DragFloat("EndDuration", &myConfig.slideStopDuration, 0.1f, 0, std::numeric_limits<float>::max());
-		ImGui::DragFloat("ExitBoostThreshold", &myConfig.slideExitBoostThreshold, 1.f, 0, std::numeric_limits<float>::max());
-		ImGui::DragFloat("ExitBoostVelocity", &myConfig.slideExitBoostVelocity, 1.f, 0, std::numeric_limits<float>::max());
+		ImGui::Separator();
+		if (ImGui::CollapsingHeader("Jumping"))
+		{
+			ImGui::DragFloat("Initial Jump Impluse", &myConfig.initialjumpForce, 1.f, 0, std::numeric_limits<float>::max());
+			ImGui::DragFloat("JumpX Multiplier", &myConfig.jumpmult, 0.5f, 1, std::numeric_limits<float>::max());
+			ImGui::DragFloat("Additional Jump Time", &myConfig.additionalJumpTime, 0.01f, 0, std::numeric_limits<float>::max());
+			ImGui::DragFloat("Jump Gravity Scale", &myConfig.riseGravityScale, 0.01f, 0, std::numeric_limits<float>::max());
+			ImGui::DragFloat("Fall Gravity Scale", &myConfig.fallGravityScale, 0.01f, 0, std::numeric_limits<float>::max());
+			ImGui::DragFloat("Terminal Fall Velocity", &myConfig.terminalVelocity, 0.5f, -std::numeric_limits<float>::max(), 0);
+			ImGui::DragFloat("AirControl AccellerationMult", &myConfig.aircontrolAccMult, 0.1f, 0, std::numeric_limits<float>::max());
 
-		ImGui::SeparatorText("Misc");
-		ImGui::DragFloat("Land Duration", &myConfig.landDuration, 0.05f, 0, std::numeric_limits<float>::max());
+		}
+		ImGui::Separator();
+		if (ImGui::CollapsingHeader("Slide"))
+		{
+			ImGui::DragFloat("LoungeImpulse", &myConfig.loungeImpulse, 1.f, 0, std::numeric_limits<float>::max());
+			ImGui::DragFloat("Friction", &myConfig.slideFriction, 0.01f, 0, std::numeric_limits<float>::max());
+			ImGui::DragFloat("EndDuration", &myConfig.slideStopDuration, 0.1f, 0, std::numeric_limits<float>::max());
+			ImGui::DragFloat("ExitBoostThreshold", &myConfig.slideExitBoostThreshold, 1.f, 0, std::numeric_limits<float>::max());
+			ImGui::DragFloat("ExitBoostVelocity", &myConfig.slideExitBoostVelocity, 1.f, 0, std::numeric_limits<float>::max());
+		}
+		ImGui::Separator();
 
+		if (ImGui::CollapsingHeader("Misc"))
+		{
+			ImGui::DragFloat("Land Duration", &myConfig.landDuration, 0.05f, 0, std::numeric_limits<float>::max());
+		}
 
+		ImGui::Separator();
+		if (ImGui::Button("Save"))
+		{
+			myConfig.Save();
+		}
+		ImGui::SameLine();
+		if (ImGui::Button("Load"))
+		{
+			myConfig.Load();
+		}
 	}
 	ImGui::End();
 
@@ -136,9 +159,11 @@ void MarioController::Move(float aMultiplier)
 	{
 		CommonUtilities::Vector3f dir = FromVec3(b3Body_GetLinearVelocity(HandleToId(myRB->bodyHandle)));
 		dir.y = 0;
+		float len = dir.LengthSqr();
 		dir.Normalize();
 
-		GetEntity()->GetComponent<Geometry>()->transform.myRotation = CommonUtilities::Quaternion::FromDirection(dir);
+		if (len > 100.f)
+			GetEntity()->GetComponent<Geometry>()->transform.myRotation = CommonUtilities::Quaternion::FromDirection(dir);
 	}
 
 
@@ -246,7 +271,7 @@ void MarioJumpState::OnEnter(MarioController& aMarioController, MarioState* aFro
 
 std::unique_ptr<MarioState> MarioJumpState::OnUpdate(MarioController& aMarioController)
 {
-	aMarioController.Move(true);
+	aMarioController.Move(aMarioController.myConfig.aircontrolAccMult);
 	if (Input::IsKeyPressed(KeyCode::Control))
 	{
 		return std::make_unique<MarioLoungeState>();
@@ -301,7 +326,6 @@ void MarioLandState::OnEnter(MarioController& aMarioController, MarioState* aFro
 
 std::unique_ptr<MarioState> MarioLandState::OnUpdate(MarioController& aMarioController)
 {
-	//someframes for input of jump, otherwise go to idle/run.
 	aMarioController.Move();
 	if (myDuration > 0)
 	{
@@ -331,7 +355,7 @@ void MarioTurnState::OnEnter(MarioController& aMarioController, MarioState* aFro
 std::unique_ptr<MarioState> MarioTurnState::OnUpdate(MarioController& aMarioController)
 {
 	aMarioController.myConfig.movement = myInitialVelocity * -1.f;
-	aMarioController.Move();
+	aMarioController.Move(aMarioController.myConfig.turnScale);
 	if (Input::GetKey(KeyCode::Space))
 	{
 		aMarioController.myConfig.jumpIndex = 10;
@@ -416,4 +440,61 @@ void MarioSlideState::OnExit(MarioController& aMarioController)
 		vel = b3Normalize(vel);
 		b3Body_SetLinearVelocity(BODYID, vel * aMarioController.myConfig.slideExitBoostVelocity);
 	}
+}
+
+void MarioConfig::Save() const
+{
+	std::ofstream fout;
+	fout.open("marioConfig.conf", std::ios::out);
+
+	fout << runSpeed				<< '\n';
+	fout << accelleration			<< '\n';
+	fout << deaccelleration			<< '\n';
+	fout << turnScale				<< '\n';
+
+	fout << initialjumpForce		<< '\n';
+	fout << jumpmult				<< '\n';
+	fout << additionalJumpTime		<< '\n';
+	fout << riseGravityScale		<< '\n';
+	fout << fallGravityScale		<< '\n';
+	fout << terminalVelocity		<< '\n';
+	fout << aircontrolAccMult		<< '\n';
+
+	fout << loungeImpulse			<< '\n';
+	fout << slideFriction			<< '\n';
+	fout << slideStopDuration		<< '\n';
+	fout << slideExitBoostThreshold << '\n';
+	fout << slideExitBoostVelocity	<< '\n';
+	
+	fout << landDuration			<< '\n';
+	fout.close();
+}
+
+void MarioConfig::Load()
+{
+	std::ifstream fout;
+	fout.open("marioConfig.conf", std::ios::in);
+
+	fout >> runSpeed;
+	fout >> accelleration;
+	fout >> deaccelleration;
+	fout >> turnScale;
+
+
+	fout >> initialjumpForce;
+	fout >> jumpmult;
+	fout >> additionalJumpTime;
+	fout >> riseGravityScale;
+	fout >> fallGravityScale;
+	fout >> terminalVelocity;
+	fout >> aircontrolAccMult;
+
+	fout >> loungeImpulse;
+	fout >> slideFriction;
+	fout >> slideStopDuration;
+	fout >> slideExitBoostThreshold;
+	fout >> slideExitBoostVelocity;
+
+	fout >> landDuration;
+	fout.close();
 }

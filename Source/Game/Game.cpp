@@ -368,8 +368,22 @@ void Game::LoadTestScene()
 		transform.myScale = { 5.1f,5.1f,5.1f };
 		transform.myPosition.y = 250.f;
 		transform.myPosition.z = -500.f;
-
+		boxMaterialInstance->SetTexture(0, floorTexture);
+		boxMaterialInstance->SetTexture(1, floorTextureN);
+		boxMaterialInstance->SetTexture(2, floorTextureM);
 		geom.AddMaterial(0, boxMaterialInstance);
+
+		Rigidbody& rb = *entity->AddComponent<Rigidbody>().Get();
+		BodyDescription desc;
+		desc.userData = entity.Get(); //this should be added automatically!
+		desc.isDynamic = false;
+		desc.isKinematic = true;
+		desc.position = transform.myPosition;
+		rb.bodyHandle = physicsWorld.CreateBody(desc);
+		ShapeDescription shapeDesc;
+		shapeDesc.userData = desc.userData;
+		auto shape = rb.bodyHandle.CreateBox(shapeDesc, { 510,510,510 }); //this should be computed from something?
+		rb.shapes.push_back(shape);
 	}
 	
 
@@ -381,6 +395,9 @@ void Game::LoadTestScene()
 		Rigidbody& rb = *entity->AddComponent<Rigidbody>().Get();
 		Geometry& geom = *entity->AddComponent<Geometry>().Get();
 		geom.mesh = cubeMesh;
+		boxMaterialInstance->SetTexture(0, floorTexture);
+		boxMaterialInstance->SetTexture(1, floorTextureN);
+		boxMaterialInstance->SetTexture(2, floorTextureM);
 		geom.AddMaterial(0, boxMaterialInstance);
 
 		transform.myPosition = { 156,50,3 };
@@ -405,6 +422,9 @@ void Game::LoadTestScene()
 		Rigidbody& rb = *entity->AddComponent<Rigidbody>().Get();
 		Geometry& geom = *entity->AddComponent<Geometry>().Get();
 		geom.mesh = cubeMesh;
+		boxMaterialInstance->SetTexture(0, floorTexture);
+		boxMaterialInstance->SetTexture(1, floorTextureN);
+		boxMaterialInstance->SetTexture(2, floorTextureM);
 		geom.AddMaterial(0, boxMaterialInstance);
 
 		transform.myPosition = { 150,150,3 };

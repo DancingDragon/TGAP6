@@ -103,6 +103,7 @@ struct MarioConfig
 	float runSpeed = 950.f;
 	float accelleration = 1600.f;
 	float deaccelleration = 1400.f;
+	float turnScale = 0.8f;
 	float initialjumpForce = 800.f;
 	float jumpmult = 1.7f;
 	float additionalJumpTime = 0.420f;
@@ -120,6 +121,9 @@ struct MarioConfig
 
 	CommonUtilities::Vector3f movement;
 	int jumpIndex = 0;
+
+	void Save() const;
+	void Load();
 };
 
 

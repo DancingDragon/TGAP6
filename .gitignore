@@ -1,5 +1,6 @@
 StableBin
-Bin
+Bin/*
+!**/marioConfig.conf
 Lib
 Engine/Local
 Engine/Temp
