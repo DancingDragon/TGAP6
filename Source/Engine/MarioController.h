@@ -73,7 +73,7 @@ public:
 	std::unique_ptr<MarioState> OnUpdate(MarioController& aMarioController) override;
 private:
 	float myDuration = 0.2f;
-	CommonUtilities::Vector3f myInitialVelocity;
+	b3Vec3 myInitialVelocity;
 };
 
 class MarioLoungeState : public MarioState
@@ -85,7 +85,6 @@ public:
 	void OnExit(MarioController& aMarioController) override;
 
 private:
-	CommonUtilities::Vector3f myInitialVelocity;
 };
 class MarioSlideState : public MarioState
 {
@@ -129,6 +128,7 @@ struct MarioConfig
 	bool grounded = false;
 	bool wasGrounded = false;
 	b3RayResult groundRayHit;
+	b3Vec3 marioVelocity = {};
 	b3Vec3 lastMovingGroundVelocity = {};
 
 	void Save() const;
