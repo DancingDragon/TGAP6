@@ -74,6 +74,28 @@ private:
 	CommonUtilities::Vector3f myInitialVelocity;
 };
 
+class MarioLoungeState : public MarioState
+{
+public:
+	MarioLoungeState() = default;
+	void OnEnter(MarioController& aMarioController, MarioState* aFromState) override;
+	std::unique_ptr<MarioState> OnUpdate(MarioController& aMarioController) override;
+	void OnExit(MarioController& aMarioController) override;
+
+private:
+	CommonUtilities::Vector3f myInitialVelocity;
+};
+class MarioSlideState : public MarioState
+{
+public:
+	MarioSlideState() = default;
+	void OnEnter(MarioController& aMarioController, MarioState* aFromState) override;
+	std::unique_ptr<MarioState> OnUpdate(MarioController& aMarioController) override;
+	void OnExit(MarioController& aMarioController) override;
+
+private:
+	CommonUtilities::Vector3f myInitialVelocity;
+};
 
 struct MarioConfig
 {
@@ -105,7 +127,9 @@ public:
 	
 	void DrawConfigWindow();
 
-	void Move(bool aAirborneStatus);
+	bool IsGrounded() const;
+
+	void Move(float aMultiplier = 1.f);
 
 	Rigidbody* myRB;
 	Animator* myAnimator;
