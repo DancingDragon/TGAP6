@@ -114,9 +114,6 @@ void MarioController::Move(bool aAirborneStatus)
 		}
 		myConfig.movement = move;
 	}
-	else
-	{
-	}
 
 	CommonUtilities::Vector3f wishDir = myConfig.movement.GetNormalized(); //TODO replace with inputdir
 	float stick = wishDir.LengthSqr() > 0;//TODO replace with inputmagnitude? built in?
@@ -139,7 +136,7 @@ void MarioController::Move(bool aAirborneStatus)
 	float rate = stick > 0.f ? myConfig.accelleration : myConfig.deaccelleration;
 	if (aAirborneStatus) rate *= myConfig.aircontrolAccMult;
 
-	float maxForce = rate * Time::GetFixedDeltaTime();
+	float maxForce = rate * Time::GetDeltaTime();
 	if (forcelength > maxForce) { dx *= maxForce / forcelength; dz *= maxForce / forcelength; }
 
 	currentVelocity.x += dx;
@@ -156,6 +153,7 @@ void MarioIdleState::OnEnter(MarioController& aMarioController, MarioState* aFro
 
 std::unique_ptr<MarioState> MarioIdleState::OnUpdate(MarioController& aMarioController)
 {
+	aMarioController.Move(false);
 	if (Input::IsKeyPressed(KeyCode::W) || Input::IsKeyPressed(KeyCode::A) || Input::IsKeyPressed(KeyCode::S) || Input::IsKeyPressed(KeyCode::D))
 	{
 		return std::make_unique<MarioRunState>();
@@ -278,6 +276,7 @@ void MarioLandState::OnEnter(MarioController& aMarioController, MarioState* aFro
 std::unique_ptr<MarioState> MarioLandState::OnUpdate(MarioController& aMarioController)
 {
 	//someframes for input of jump, otherwise go to idle/run.
+	aMarioController.Move(false);
 	if (myDuration > 0)
 	{
 		if (Input::IsKeyPressed(KeyCode::Space))
@@ -289,7 +288,6 @@ std::unique_ptr<MarioState> MarioLandState::OnUpdate(MarioController& aMarioCont
 		return nullptr;
 	}
 	aMarioController.myConfig.jumpIndex = 0;
-	aMarioController.Move(false);
 	if (aMarioController.myConfig.movement.LengthSqr() > 0)
 		return std::make_unique<MarioRunState>();
 		
@@ -307,7 +305,7 @@ void MarioTurnState::OnEnter(MarioController& aMarioController, MarioState* aFro
 std::unique_ptr<MarioState> MarioTurnState::OnUpdate(MarioController& aMarioController)
 {
 	aMarioController.myConfig.movement = myInitialVelocity * -1.f;
-	aMarioController.Move(true);
+	aMarioController.Move(false);
 	if (Input::GetKey(KeyCode::Space))
 	{
 		aMarioController.myConfig.jumpIndex = 10;
