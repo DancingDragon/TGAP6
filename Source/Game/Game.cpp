@@ -475,6 +475,10 @@ void Game::LoadTestScene()
 		desc.isDynamic = false;
 		desc.isKinematic = false;
 		desc.position = transform.myPosition;
+		
+		//auto asdf = Matrix4x4<float>::CreateRotationAroundX(.25);
+		//desc.rotation = asdf;
+		
 		rb.bodyHandle = physicsWorld.CreateBody(desc);
 		ShapeDescription shapeDesc;
 		shapeDesc.userData = desc.userData;
@@ -750,11 +754,7 @@ void Game::OnUpdate()
 	}
 
 
-	const auto marioPos = myScene->GetAnyComponentByType<MarioController>()->GetEntity()->GetTransform()->GetPosition();
-	const Vector3f camPos = marioPos + Vector3f(0, 100, -500);
-	myFreeCam.SetPosition(camPos);
-	myFreeCam.SetView(Matrix4f::CreateTranslation(camPos).GetFastInverse());
-
+	
 	myScene->myLoadingMutex.unlock();
 
 	//myFreeCam.SetPosition(myScene->GetAnyComponentByType<MarioController>()->GetEntity()->GetTransform()->GetPosition() + CommonUtilities::Vector3f(0, 100, -500));
@@ -764,6 +764,11 @@ void Game::OnUpdate()
 void Game::OnFixedUpdate() {}
 void Game::OnRender(GraphicsCommandList& inoutCommandList)
 {
+	const auto marioPos = myScene->GetAnyComponentByType<MarioController>()->GetEntity()->GetTransform()->GetPosition();
+	const Vector3f camPos = marioPos + Vector3f(0, 100, -500);
+	myFreeCam.SetPosition(camPos);
+	myFreeCam.SetView(Matrix4f::CreateTranslation(camPos).GetFastInverse());
+
 	if (myScene->myLoadingMutex.try_lock())
 	{
 		if (myShouldBeFreeCam)

@@ -33,6 +33,7 @@ public:
 	std::unique_ptr<MarioState> OnUpdate(MarioController& aMarioController) override;
 };
 
+
 class MarioJumpState : public MarioState
 {
 public:
@@ -58,6 +59,8 @@ public:
 	MarioLandState() = default;
 	void OnEnter(MarioController& aMarioController, MarioState* aFromState) override;
 	std::unique_ptr<MarioState> OnUpdate(MarioController& aMarioController) override;
+private:
+	float myDuration = 0.2f;
 };
 
 class MarioTurnState : public MarioState
@@ -66,25 +69,28 @@ public:
 	MarioTurnState() = default;
 	void OnEnter(MarioController& aMarioController, MarioState* aFromState) override;
 	std::unique_ptr<MarioState> OnUpdate(MarioController& aMarioController) override;
+private:
+	float myDuration = 0.2f;
+	CommonUtilities::Vector3f myInitialVelocity;
 };
 
 
 struct MarioConfig
 {
-	float runSpeed = 100.f;
-	float initialjumpForce = 100.f;
-	float additionalJumpForce = 0.f;
-	float additionalJumpTime = 0.4f;
-	float riseGravityScale = 1.f;
-	float fallGravityScale = 1.f;
-	float terminalVelocity = -5.f;
-	float accelleration = 1.f;
-	float deaccelleration = 1.f;
-	float aircontrolAccMult = 1.f;
+	float runSpeed = 950.f;
+	float accelleration = 1600.f;
+	float deaccelleration = 1200.f;
+	float initialjumpForce = 800.f;
+	float jumpmult = 1.7f;
+	float additionalJumpTime = 0.420f;
+	float riseGravityScale = .75f;
+	float fallGravityScale = 4.f;
+	float terminalVelocity = -4000.f;
+	float aircontrolAccMult = .4f;
+	float landDuration = 0.2f;
 
-
-	float friction = 0.f;
 	CommonUtilities::Vector3f movement;
+	int jumpIndex = 0;
 };
 
 

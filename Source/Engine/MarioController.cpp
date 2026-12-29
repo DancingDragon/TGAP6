@@ -31,12 +31,6 @@ void MarioController::Update(const float aDeltaTime)
 {
 	DrawConfigWindow();
 	aDeltaTime;
-	auto p = b3Body_GetPosition(HandleToId(myRB->bodyHandle));
-	static float x = 0;
-	if (x > p.x)
-		printf("%.4f", x);
-	x = p.x;
-	//printf("%.4f %.4f %.4f\n", (double)p.x, (double)p.y, (double)p.z);
 	myConfig.movement = { 0.f, 0.f, 0.f };
 	if (Input::GetKey(KeyCode::Up))
 	{
@@ -79,12 +73,16 @@ void MarioController::DrawConfigWindow()
 
 		ImGui::SeparatorText("Jumping");
 		ImGui::DragFloat("Initial Jump Impluse", &myConfig.initialjumpForce, 1.f, 0, std::numeric_limits<float>::max());
-		ImGui::DragFloat("Additional Jump Force", &myConfig.additionalJumpForce, 0.5f, 0, std::numeric_limits<float>::max());
+		ImGui::DragFloat("JumpX Multiplier", &myConfig.jumpmult, 0.5f, 1, std::numeric_limits<float>::max());
 		ImGui::DragFloat("Additional Jump Time", &myConfig.additionalJumpTime, 0.01f, 0, std::numeric_limits<float>::max());
-		ImGui::DragFloat("Rise Gravity Scale", &myConfig.riseGravityScale, 0.01f, 0, std::numeric_limits<float>::max());
+		ImGui::DragFloat("Jump Gravity Scale", &myConfig.riseGravityScale, 0.01f, 0, std::numeric_limits<float>::max());
 		ImGui::DragFloat("Fall Gravity Scale", &myConfig.fallGravityScale, 0.01f, 0, std::numeric_limits<float>::max());
 		ImGui::DragFloat("Terminal Fall Velocity", &myConfig.terminalVelocity, 0.5f, -std::numeric_limits<float>::max(), 0);
 		ImGui::DragFloat("AirControl AccellerationMult", &myConfig.aircontrolAccMult, 0.1f, 0, std::numeric_limits<float>::max());
+
+		ImGui::SeparatorText("Misc");
+		ImGui::DragFloat("Land Duration", &myConfig.landDuration, 0.05f, 0, std::numeric_limits<float>::max());
+
 
 		ImGui::End();
 	}
@@ -94,33 +92,44 @@ void MarioController::DrawConfigWindow()
 void MarioController::Move(bool aAirborneStatus)
 {
 	// wishDir: camera-relative, normalized, y = 0. stick: 0..1
-	
-	Vector3f move;
-	float upAxis = 0;
-	if (Input::GetKey(KeyCode::W))
+	if (typeid(*myCurrentState) != typeid(MarioTurnState))
 	{
-		move.z += 1;
+		Vector3f move;
+		float upAxis = 0;
+		if (Input::GetKey(KeyCode::W))
+		{
+			move.z += 1;
+		}
+		if (Input::GetKey(KeyCode::S))
+		{
+			move.z -= 1;
+		}
+		if (Input::GetKey(KeyCode::A))
+		{
+			move.x -= 1;
+		}
+		if (Input::GetKey(KeyCode::D))
+		{
+			move.x += 1;
+		}
+		myConfig.movement = move;
 	}
-	if (Input::GetKey(KeyCode::S))
+	else
 	{
-		move.z -= 1;
 	}
-	if (Input::GetKey(KeyCode::A))
-	{
-		move.x -= 1;
-	}
-	if (Input::GetKey(KeyCode::D))
-	{
-		move.x += 1;
-	}
-	myConfig.movement = move;
 
-	CommonUtilities::Vector3f wishDir = move.GetNormalized(); //TODO replace with inputdir
+	CommonUtilities::Vector3f wishDir = myConfig.movement.GetNormalized(); //TODO replace with inputdir
 	float stick = wishDir.LengthSqr() > 0;//TODO replace with inputmagnitude? built in?
 	wishDir *= stick; 
 	b3Vec3 currentVelocity = b3Body_GetLinearVelocity(HandleToId(myRB->bodyHandle));
-	//if (stick)
-	//	GetEntity()->GetComponent<Geometry>()->transform.myRotation= CommonUtilities::Quaternion::FromDirection(wishDir);
+	if (stick)
+	{
+		CommonUtilities::Vector3f dir = FromVec3(b3Body_GetLinearVelocity(HandleToId(myRB->bodyHandle)));
+		dir.y = 0;
+		dir.Normalize();
+
+		GetEntity()->GetComponent<Geometry>()->transform.myRotation = CommonUtilities::Quaternion::FromDirection(dir);
+	}
 
 
 	float dx = wishDir.x * myConfig.runSpeed - currentVelocity.x;
@@ -128,7 +137,7 @@ void MarioController::Move(bool aAirborneStatus)
 	float forcelength = sqrt(dx * dx + dz * dz);
 
 	float rate = stick > 0.f ? myConfig.accelleration : myConfig.deaccelleration;
-	if (!aAirborneStatus) rate *= myConfig.aircontrolAccMult;
+	if (aAirborneStatus) rate *= myConfig.aircontrolAccMult;
 
 	float maxForce = rate * Time::GetFixedDeltaTime();
 	if (forcelength > maxForce) { dx *= maxForce / forcelength; dz *= maxForce / forcelength; }
@@ -152,7 +161,7 @@ std::unique_ptr<MarioState> MarioIdleState::OnUpdate(MarioController& aMarioCont
 		return std::make_unique<MarioRunState>();
 	}
 
-	if (Input::IsKeyPressed(KeyCode::V))
+	if (Input::IsKeyPressed(KeyCode::Space))
 	{
 		return std::make_unique<MarioJumpState>();
 	}
@@ -170,44 +179,64 @@ void MarioRunState::OnEnter(MarioController& aMarioController, MarioState* aFrom
 
 std::unique_ptr<MarioState> MarioRunState::OnUpdate(MarioController& aMarioController)
 {
+	CommonUtilities::Vector3f currentVelocity = FromVec3(b3Body_GetLinearVelocity(BODYID));
 	aMarioController.Move(false);
-	if (Input::GetKey(KeyCode::V))
+	CommonUtilities::Vector3f wishdir = aMarioController.myConfig.movement;
+
+	if (currentVelocity.GetNormalized().Dot(wishdir) < 0 && currentVelocity.Length() > aMarioController.myConfig.runSpeed * 0.7f)
+	{
+		return std::make_unique<MarioTurnState>();
+	}
+
+
+	if (Input::GetKey(KeyCode::Space))
 		return std::make_unique<MarioJumpState>();
 
 	if (aMarioController.myConfig.movement.LengthSqr() == 0 && b3LengthSquared(b3Body_GetLinearVelocity(BODYID)) == 0)
 		return std::make_unique<MarioIdleState>();
+
 	return nullptr;
 }
 
 void MarioJumpState::OnEnter(MarioController& aMarioController, MarioState* aFromState)
 {
-
 	std::string animName = "Data/Meshes/mario/jump.fbx";
-	int jumpNbr = 1;
 	myTimer = aMarioController.myConfig.additionalJumpTime;
-	if (typeid(*aFromState) == typeid(MarioLandState))
+	float jumpMult = 1;
+	switch (aMarioController.myConfig.jumpIndex)
 	{
-		jumpNbr = 2;
+	case 1:
 		animName = "Data/Meshes/mario/jump2.fbx";
+		jumpMult = aMarioController.myConfig.jumpmult;
+		break;
+	case 2:
+		animName = "Data/Meshes/mario/jump3.fbx";
+		jumpMult = aMarioController.myConfig.jumpmult * aMarioController.myConfig.jumpmult;
+		break;
+	case 10:
+		animName = "Data/Meshes/mario/jumpback.fbx";
+		jumpMult = aMarioController.myConfig.jumpmult * aMarioController.myConfig.jumpmult;
+		break;
+	default:
+		aMarioController.myConfig.jumpIndex = 0;
 	}
 	std::shared_ptr<Animation> animationIdle = Engine::assetLibrary->GetAsset<Animation>(animName);
 	aMarioController.myAnimator->SetAnimation(animationIdle, 0.2f);
 	aMarioController.myAnimator->SetOverlayAnimation(nullptr, 0.2f);
 	
 	b3Body_SetGravityScale(BODYID, aMarioController.myConfig.riseGravityScale);
-	b3Body_ApplyLinearImpulseToCenter(BODYID, b3Vec3{ 0,1,0 } * aMarioController.myConfig.initialjumpForce * b3Body_GetMass(BODYID), true);
+	b3Body_ApplyLinearImpulseToCenter(BODYID, b3Vec3{ 0,1,0 } * aMarioController.myConfig.initialjumpForce * jumpMult * b3Body_GetMass(BODYID), true);
 }
 
 std::unique_ptr<MarioState> MarioJumpState::OnUpdate(MarioController& aMarioController)
 {
-	if (Input::GetKey(KeyCode::V) && myTimer > 0.f)
+	aMarioController.Move(true);
+	if (Input::GetKey(KeyCode::Space) && myTimer > 0.f)
 	{
-		b3Body_ApplyForceToCenter(BODYID, b3Vec3{ 0,1,0 } * aMarioController.myConfig.additionalJumpForce * b3Body_GetMass(BODYID), true);
 		myTimer -= Time::GetDeltaTime();
 		return nullptr;
 	}
-	else if (b3Body_GetLinearVelocity(BODYID).y > 0)
-		return nullptr;
+	
 	return std::make_unique<MarioFallState>();
 }
 
@@ -215,12 +244,20 @@ std::unique_ptr<MarioState> MarioJumpState::OnUpdate(MarioController& aMarioCont
 void MarioFallState::OnEnter(MarioController& aMarioController, MarioState* aFromState)
 {
 	b3Body_SetGravityScale(BODYID, aMarioController.myConfig.fallGravityScale);
-
 }
 
 std::unique_ptr<MarioState> MarioFallState::OnUpdate(MarioController& aMarioController)
 {
-	if (b3Body_GetLinearVelocity(BODYID).y == 0)
+	aMarioController.Move(true);
+
+	if (aMarioController.myAnimator->IsLoopFinished())
+	{
+		std::shared_ptr<Animation> animationIdle = Engine::assetLibrary->GetAsset<Animation>("Data/Meshes/mario/fall.fbx");
+		aMarioController.myAnimator->SetAnimation(animationIdle, 0.2f);
+		aMarioController.myAnimator->SetOverlayAnimation(nullptr, 0.2f);
+	}
+
+	if (b3Body_GetLinearVelocity(BODYID).y == 0 && aMarioController.GetEntity()->GetTransform()->GetPosition().y < 100.f)
 	{
 		return std::make_unique<MarioLandState>();
 	}
@@ -232,15 +269,56 @@ std::unique_ptr<MarioState> MarioFallState::OnUpdate(MarioController& aMarioCont
 
 void MarioLandState::OnEnter(MarioController& aMarioController, MarioState* aFromState)
 {
-	//playAnimation
+	myDuration = aMarioController.myConfig.landDuration;
+	std::shared_ptr<Animation> animationIdle = Engine::assetLibrary->GetAsset<Animation>("Data/Meshes/mario/land.fbx");
+	aMarioController.myAnimator->SetAnimation(animationIdle, 0.2f);
+	aMarioController.myAnimator->SetOverlayAnimation(nullptr, 0.2f);
 }
 
 std::unique_ptr<MarioState> MarioLandState::OnUpdate(MarioController& aMarioController)
 {
 	//someframes for input of jump, otherwise go to idle/run.
+	if (myDuration > 0)
+	{
+		if (Input::IsKeyPressed(KeyCode::Space))
+		{
+			aMarioController.myConfig.jumpIndex++;
+			return std::make_unique<MarioJumpState>();
+		}
+		myDuration -= Time::GetDeltaTime();
+		return nullptr;
+	}
+	aMarioController.myConfig.jumpIndex = 0;
+	aMarioController.Move(false);
 	if (aMarioController.myConfig.movement.LengthSqr() > 0)
 		return std::make_unique<MarioRunState>();
 		
 	return std::make_unique<MarioIdleState>();
 }
 
+void MarioTurnState::OnEnter(MarioController& aMarioController, MarioState* aFromState)
+{
+	std::shared_ptr<Animation> animationIdle = Engine::assetLibrary->GetAsset<Animation>("Data/Meshes/mario/brake.fbx");
+	aMarioController.myAnimator->SetAnimation(animationIdle, 0.2f);
+	aMarioController.myAnimator->SetOverlayAnimation(nullptr, 0.2f);
+	myInitialVelocity = FromVec3(b3Body_GetLinearVelocity(BODYID));
+}
+
+std::unique_ptr<MarioState> MarioTurnState::OnUpdate(MarioController& aMarioController)
+{
+	aMarioController.myConfig.movement = myInitialVelocity * -1.f;
+	aMarioController.Move(true);
+	if (Input::GetKey(KeyCode::Space))
+	{
+		aMarioController.myConfig.jumpIndex = 10;
+		b3Body_SetLinearVelocity(BODYID, ToVec3(myInitialVelocity * -1.f));
+		return std::make_unique<MarioJumpState>();
+	}
+
+	if (myInitialVelocity.Dot(FromVec3(b3Body_GetLinearVelocity(BODYID))) < 0)
+	{
+		return std::make_unique<MarioRunState>();
+	}
+
+	return nullptr;
+}

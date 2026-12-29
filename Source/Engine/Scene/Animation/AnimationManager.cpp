@@ -16,7 +16,8 @@ AnimationManager::AnimationManager()
 
 	std::ifstream file(path, std::ios::in);
 
-	//std::cout << "Path" << path << std::endl;
+	//
+	// << "Path" << path << std::endl;
 	assert(file);
 	nlohmann::json data;
 	file >> data;
@@ -38,7 +39,6 @@ AnimationManager::AnimationManager()
 				isTrigger = true;
 			}
 
-			//std::cout << "Variables: " << variables.value()["Name"] << std::endl;
 			variableNames.emplace_back(
 			variables.value()["Name"].get<std::string>(),
 			isTrigger,
