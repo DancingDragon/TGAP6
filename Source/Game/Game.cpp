@@ -456,7 +456,7 @@ void Game::LoadTestScene()
 		Rigidbody& rb = *entity->AddComponent<Rigidbody>().Get();
 		Geometry& geom = *entity->AddComponent<Geometry>().Get();
 		geom.mesh = sphereMesh;
-
+		geom.transform.myScale = { 2.f, 2.f, 2.f };
 
 		std::shared_ptr<MaterialInstance> materialInstance = MaterialInstance::Create("Ball", material);
 		materialInstance->SetTexture(0, floorTexture);
@@ -466,7 +466,7 @@ void Game::LoadTestScene()
 
 		//geom.AddMaterial(0, boxMaterialInstance);
 
-		transform.myPosition = { 156,300,3 };
+		transform.myPosition = { 356,300,3 };
 
 		BodyDescription desc;
 		desc.userData = entity.Get(); //this should be added automatically!
@@ -477,8 +477,9 @@ void Game::LoadTestScene()
 		rb.bodyHandle = physicsWorld.CreateBody(desc);
 		ShapeDescription shapeDesc;
 		shapeDesc.userData = desc.userData;
+
 		//auto shape = rb.bodyHandle.CreateBox(shapeDesc, { 100,100,100 }); //this should be computed from something?
-		auto shape = rb.bodyHandle.CreateSphere(shapeDesc, 100.f); //this should be computed from something?
+		auto shape = rb.bodyHandle.CreateSphere(shapeDesc, 200.f); //this should be computed from something?
 		rb.shapes.push_back(shape);
 	}
 
