@@ -171,8 +171,8 @@ float4 main(FullscreenVertex aInput) : SV_TARGET
 
         maxHorizons.x = deltaAngle + max(maxHorizons.x - deltaAngle, -pi / 2.0);
         maxHorizons.y = deltaAngle + min(maxHorizons.y - deltaAngle, pi / 2.0);
-
-        integral += any(isnan(maxHorizons))
+        
+        integral += (any(isnan(maxHorizons)) || isnan(deltaAngle))
 			? 1.0
 		//	: IntegrateArcUniform(maxHorizons.x, maxHorizons.y);
 			: IntegrateArcCosWeighted(maxHorizons.x, maxHorizons.y, deltaAngle, cosProjected);
