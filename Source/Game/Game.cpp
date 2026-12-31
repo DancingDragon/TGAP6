@@ -387,7 +387,7 @@ void Game::LoadTestScene()
 		auto shape = rb.bodyHandle.CreateBox(shapeDesc, { 510,510,510 }); //this should be computed from something?
 		
 		b3Shape_SetFriction(HandleToId(shape), 0);
-		rb.bodyHandle.SetLinearVelocity({ 100.f, 0, 0 });
+		rb.bodyHandle.SetAngularVelocity({ 0.f, 1.f, 0 });
 		rb.shapes.push_back(shape);
 	}
 	
@@ -477,9 +477,9 @@ void Game::LoadTestScene()
 		rb.bodyHandle = physicsWorld.CreateBody(desc);
 		ShapeDescription shapeDesc;
 		shapeDesc.userData = desc.userData;
-
 		//auto shape = rb.bodyHandle.CreateBox(shapeDesc, { 100,100,100 }); //this should be computed from something?
 		auto shape = rb.bodyHandle.CreateSphere(shapeDesc, 200.f); //this should be computed from something?
+		b3Shape_SetDensity(HandleToId(shape), 0.1f, true);
 		rb.shapes.push_back(shape);
 	}
 
